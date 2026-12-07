@@ -172,8 +172,36 @@
     <div class="accordion product__accordion">
       <div class="accordion__item">
         <h2 class="mb-0 h4"><button type="button" class="accordion__toggle" aria-expanded="true" aria-controls="Desc-{{ section.id }}">{{ 'products.description' | t }}{% render 'icon', name: 'chevron-down' %}</button></h2>
-        <div class="accordion__panel rte" id="Desc-{{ section.id }}">{{ product.description }}</div>
+        {%- capture seo_description -%}{% render 'product-seo', handle: product.handle, part: 'description' %}{%- endcapture -%}
+        <div class="accordion__panel rte" id="Desc-{{ section.id }}">{% if seo_description != blank %}{{ seo_description }}{% else %}{{ product.description }}{% endif %}</div>
       </div>
+      {%- capture seo_faq -%}{% render 'product-seo', handle: product.handle, part: 'faq' %}{%- endcapture -%}
+      {%- assign seo_faq = seo_faq | strip -%}
+      {%- if seo_faq != blank -%}
+        {%- assign faq_pairs = seo_faq | split: ';;' -%}
+        <div class="accordion__item">
+          <h2 class="mb-0 h4"><button type="button" class="accordion__toggle" aria-expanded="false" aria-controls="Faq-{{ section.id }}">{{ 'products.questions' | t }}{% render 'icon', name: 'chevron-down' %}</button></h2>
+          <div class="accordion__panel rte" id="Faq-{{ section.id }}" hidden>
+            {%- for pair in faq_pairs -%}
+              {%- assign qa = pair | split: '::' -%}
+              <h3 class="h4">{{ qa[0] }}</h3>
+              <p>{{ qa[1] }}</p>
+            {%- endfor -%}
+          </div>
+        </div>
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {%- for pair in faq_pairs -%}
+                {%- assign qa = pair | split: '::' -%}
+                { "@type": "Question", "name": {{ qa[0] | strip_html | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ qa[1] | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        </script>
+      {%- endif -%}
       {%- if fabric != blank or care != blank -%}
         <div class="accordion__item">
           <h2 class="mb-0 h4"><button type="button" class="accordion__toggle" aria-expanded="false" aria-controls="Fabric-{{ section.id }}">{{ 'products.fabric_and_care' | t }}{% render 'icon', name: 'chevron-down' %}</button></h2>

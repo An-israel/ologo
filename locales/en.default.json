@@ -114,7 +114,8 @@
     "secure_checkout": "Secure checkout with Klarna, Apple Pay and Shop Pay",
     "image_counter": "{{ current }} / {{ total }}",
     "verified_reviews": "Reviews from verified buyers",
-    "added_days_ago": "New in"
+    "added_days_ago": "New in",
+    "questions": "Questions and answers"
   },
   "delivery": {
     "arrives": "Order today, arrives between [from] and [to]",
