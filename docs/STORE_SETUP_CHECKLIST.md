@@ -37,11 +37,11 @@ Some settings can only be changed by a person in the Shopify admin. **S** means 
 
 ## 5. Shipping and delivery (Settings > Shipping and delivery)
 
-- [ ] M: One zone, United Kingdom. Standard £4.99, free over £30 (a second rate: Standard, free, condition "order price £30 and up"). Express £6.99.
+- [ ] M: One zone, United Kingdom. Standard £4.99, free over £50 (a second rate: Standard, free, condition "order price £50 and up"). Express £6.99.
 - [ ] M: Add each rate's real delivery range in its description. *(Owner to confirm the ranges.)*
 - [ ] M: Processing time: 3 business days.
 - [ ] M: Settings > Markets: United Kingdom only.
-- [ ] S: Shop info metaobject (processing 3 days, free threshold £30, returns 14 days). Fill **default delivery min and max days** once confirmed. The product page estimate stays hidden until then.
+- [ ] S: Shop info metaobject (processing 3 days, free threshold £50, returns 14 days). Fill **default delivery min and max days** once confirmed. The product page estimate stays hidden until then.
 
 ## 6. Store structure (scripted)
 

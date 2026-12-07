@@ -50,7 +50,7 @@ Recorded from `npm run lhci` (desktop-class sandbox, simulated mobile throttling
 
 - [ ] Real devices: iPhone (Safari) and a budget Android (Chrome), every main page and the full purchase path.
 - [ ] Keyboard-only pass and VoiceOver (iPhone) pass on home, product, cart and checkout.
-- [ ] Test orders in test mode: successful card, declined card, Shop Pay, discount code, order over £30 (free delivery), express delivery, then a full refund. Order numbers: ____
+- [ ] Test orders in test mode: successful card, declined card, Shop Pay, discount code, order over £50 (free delivery), express delivery, then a full refund. Order numbers: ____
 - [ ] Every notification email received, branded and not in spam.
 - [ ] Supplier app receives a test order correctly, or the manual process is confirmed.
 - [ ] Every old URL from the audit redirects to the right new page.

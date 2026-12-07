@@ -8,7 +8,7 @@ We deliver to addresses in the United Kingdom only.
 
 | Service | Cost |
 |---|---|
-| Standard delivery | £4.99, or free on orders over £30 |
+| Standard delivery | £4.99, or free on orders over £50 |
 | Express delivery | £6.99 |
 
 ## Delivery times

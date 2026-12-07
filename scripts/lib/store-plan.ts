@@ -68,12 +68,12 @@ export const METAOBJECTS: MetaobjectDef[] = [
 export const SHOP_INFO_MAIN: Record<string, string> = {
   label: 'Ornis shop info',
   processing_days: '3',
-  free_delivery_threshold: '30.0',
+  free_delivery_threshold: '50.0',
   returns_window_days: '14',
 };
 
 export const TRUST_POINTS = [
-  { handle: 'free-delivery', icon: 'delivery', heading: 'Free UK delivery over £30', text: 'Standard delivery £4.99, express £6.99.' },
+  { handle: 'free-delivery', icon: 'delivery', heading: 'Free UK delivery over £50', text: 'Standard delivery £4.99, express £6.99.' },
   { handle: 'returns', icon: 'returns', heading: '14-day returns', text: 'Changed your mind? Send it back within 14 days.' },
   { handle: 'secure-payment', icon: 'secure', heading: 'Secure payment', text: 'Pay with card, Apple Pay, Shop Pay or Klarna.' },
 ];
@@ -81,7 +81,7 @@ export const TRUST_POINTS = [
 const rich = (...paragraphs: string[]) => JSON.stringify({ type: 'root', children: paragraphs.map((p) => ({ type: 'paragraph', children: [{ type: 'text', value: p }] })) });
 
 export const FAQ_ITEMS = [
-  { handle: 'delivery-cost', topic: 'Delivery', question: 'How much is delivery?', answer: rich('Standard UK delivery is £4.99, or free on orders over £30. Express delivery is £6.99.') },
+  { handle: 'delivery-cost', topic: 'Delivery', question: 'How much is delivery?', answer: rich('Standard UK delivery is £4.99, or free on orders over £50. Express delivery is £6.99.') },
   { handle: 'delivery-where', topic: 'Delivery', question: 'Where do you deliver?', answer: rich('We deliver to addresses in the United Kingdom only.') },
   { handle: 'delivery-time', topic: 'Delivery', question: 'How long will my order take?', answer: rich('Each product page shows an estimated delivery date before you buy. Our Delivery page explains processing and delivery times in full.') },
   { handle: 'separate-parcels', topic: 'Delivery', question: 'Why did my order arrive in more than one parcel?', answer: rich('Items in one order can ship from different places, so they may arrive in separate parcels on different days. You will not pay extra delivery for this.') },
@@ -112,10 +112,10 @@ const col = (handle: string, title: string, description: string, rules?: Collect
 const tag = (t: string) => ({ column: 'TAG' as const, relation: 'EQUALS' as const, condition: t });
 
 export const COLLECTIONS: CollectionPlan[] = [
-  col('women', "Women's clothing", "Affordable women's clothing delivered across the UK, from knitwear and dresses to coats and loungewear. New styles are added every week, with free UK delivery on orders over £30.", [tag('gender:women')]),
-  col('men', "Men's clothing", "Affordable men's clothing delivered across the UK, including knitwear, hoodies, jackets and jeans. Easy everyday pieces with free UK delivery on orders over £30.", [tag('gender:men')]),
+  col('women', "Women's clothing", "Affordable women's clothing delivered across the UK, from knitwear and dresses to coats and loungewear. New styles are added every week, with free UK delivery on orders over £50.", [tag('gender:women')]),
+  col('men', "Men's clothing", "Affordable men's clothing delivered across the UK, including knitwear, hoodies, jackets and jeans. Easy everyday pieces with free UK delivery on orders over £50.", [tag('gender:men')]),
   col('kids', "Kids' clothing", "Affordable kids' clothing for babies, girls and boys, delivered across the UK. Every item is checked against UK children's clothing safety rules before it goes on sale.", [tag('gender:kids')]),
-  col('beauty', 'Beauty accessories', 'Make-up tools, hair accessories and beauty gifts, delivered across the UK. Free UK delivery on orders over £30.', [tag('category:beauty')]),
+  col('beauty', 'Beauty accessories', 'Make-up tools, hair accessories and beauty gifts, delivered across the UK. Free UK delivery on orders over £50.', [tag('category:beauty')]),
   col('gifts', 'Gifts', 'Gift ideas for everyone on your list, most under £25, delivered across the UK. Browse by budget or by who you are buying for.', [tag('gift')]),
   col('new-in', 'New in', 'The latest arrivals at Ornis, from cosy knitwear to accessories. New styles are added every week, delivered across the UK.', [tag('new')]),
   col('picked-for-you', 'Picked for you', 'A hand-picked edit of our favourite pieces this season, chosen by the Ornis team and delivered across the UK.', undefined, { sortOrder: 'MANUAL' }),
@@ -143,7 +143,7 @@ for (const [gender, cats] of Object.entries(SUBCATEGORIES)) {
       const t = KIDS_TITLES[slug];
       COLLECTIONS.push(col(`kids-${slug}`, t, `Affordable ${t.toLowerCase()} delivered across the UK. Every item is checked against UK children's clothing safety rules before it goes on sale.`, [tag('gender:kids'), tag(`kids:${slug}`)]));
     } else {
-      COLLECTIONS.push(col(`${gender}-${slug}`, `${label} ${title.toLowerCase()}`, `Affordable ${label.toLowerCase()} ${title.toLowerCase()} delivered across the UK. Free UK delivery on orders over £30 and 14-day returns.`, [tag(`gender:${gender}`), tag(`category:${slug}`)]));
+      COLLECTIONS.push(col(`${gender}-${slug}`, `${label} ${title.toLowerCase()}`, `Affordable ${label.toLowerCase()} ${title.toLowerCase()} delivered across the UK. Free UK delivery on orders over £50 and 14-day returns.`, [tag(`gender:${gender}`), tag(`category:${slug}`)]));
     }
   }
 }
@@ -154,7 +154,7 @@ export interface PagePlan { handle: string; title: string; templateSuffix?: stri
 export const PAGES: PagePlan[] = [
   { handle: 'about', title: 'About Ornis', file: 'content/pages/about.html', seoDescription: 'Who runs Ornis, what we sell, how we choose and check every product, and where your order ships from. Affordable fashion and gifts for the UK.' },
   { handle: 'contact', title: 'Contact us', templateSuffix: 'contact', file: 'content/pages/contact.html', seoDescription: 'Contact Ornis about an order, a return or a product question. Send us a message and we will reply by email.' },
-  { handle: 'delivery', title: 'Delivery', templateSuffix: 'delivery', file: 'content/pages/delivery.html', seoDescription: 'Ornis UK delivery: standard £4.99, free over £30, express £6.99. Processing times, tracking and Christmas last order dates.' },
+  { handle: 'delivery', title: 'Delivery', templateSuffix: 'delivery', file: 'content/pages/delivery.html', seoDescription: 'Ornis UK delivery: standard £4.99, free over £50, express £6.99. Processing times, tracking and Christmas last order dates.' },
   { handle: 'returns', title: 'Returns and exchanges', templateSuffix: 'returns', file: 'content/pages/returns.html', seoDescription: 'How to return or exchange an Ornis order within 14 days, how refunds work, and what to do if an item arrives faulty.' },
   { handle: 'size-guide', title: 'Size guide', templateSuffix: 'size-guide', file: 'content/pages/size-guide.html', seoDescription: 'Ornis size charts for women, men and kids in centimetres and inches, with simple steps for measuring yourself at home.' },
   { handle: 'faq', title: 'Frequently asked questions', templateSuffix: 'faq', file: 'content/pages/faq.html', seoDescription: 'Answers to common questions about Ornis delivery, returns, sizing, payment and orders.' },

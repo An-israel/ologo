@@ -91,7 +91,7 @@ export const PRODUCTS: FixtureProduct[] = [
 
 export const COLLECTIONS: Array<{ handle: string; title: string; description: string; filter: (p: FixtureProduct) => boolean }> = [
   { handle: 'all', title: 'All products', description: '', filter: () => true },
-  { handle: 'women', title: "Women's clothing", description: "Affordable women's clothing delivered across the UK, from knitwear and dresses to coats and loungewear. New styles are added every week, with free UK delivery on orders over £30.", filter: (p) => p.tags.includes('gender:women') },
+  { handle: 'women', title: "Women's clothing", description: "Affordable women's clothing delivered across the UK, from knitwear and dresses to coats and loungewear. New styles are added every week, with free UK delivery on orders over £50.", filter: (p) => p.tags.includes('gender:women') },
   { handle: 'men', title: "Men's clothing", description: "Affordable men's clothing delivered across the UK, including knitwear, hoodies, jackets and jeans.", filter: (p) => p.tags.includes('gender:men') },
   { handle: 'kids', title: "Kids' clothing", description: "Affordable kids' clothing delivered across the UK, checked against UK children's clothing safety rules.", filter: (p) => p.tags.includes('gender:kids') },
   { handle: 'beauty', title: 'Beauty accessories', description: 'Make-up tools and hair accessories, delivered across the UK.', filter: (p) => p.tags.includes('category:beauty') },
@@ -127,7 +127,7 @@ export const SIZE_CHARTS: Record<string, { name: string; unit_note: string; rows
 };
 
 export const FAQ = [
-  { question: 'How much is delivery?', answer: 'Standard UK delivery is £4.99, or free on orders over £30. Express delivery is £6.99.', topic: 'Delivery' },
+  { question: 'How much is delivery?', answer: 'Standard UK delivery is £4.99, or free on orders over £50. Express delivery is £6.99.', topic: 'Delivery' },
   { question: 'Can I return something?', answer: 'Yes. You can return unworn items within 14 days of delivery.', topic: 'Returns' },
   { question: 'How do I find my size?', answer: 'Every clothing page has a Size guide link with measurements in centimetres and inches.', topic: 'Sizing' },
   { question: 'Can I pay in instalments?', answer: 'Yes. Choose Klarna at checkout to pay in 3 interest-free instalments, subject to approval.', topic: 'Payment' },
