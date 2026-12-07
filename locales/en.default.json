@@ -248,7 +248,8 @@
     "qa_return": "Can I return something?",
     "qa_return_answer": "Yes. You can return most items within {{ days }} days of delivery. Send us a message with your order number and we will tell you how.",
     "qa_track": "How do I track my order?",
-    "qa_track_answer": "Use the tracking link in your shipping email, or sign in to your account to see every order. Items from different suppliers can arrive in separate parcels."
+    "qa_track_answer": "Use the tracking link in your shipping email, or sign in to your account to see every order. Items from different suppliers can arrive in separate parcels.",
+    "topic_trade": "Trade or bulk order"
   },
   "footer": {
     "newsletter_heading": "Get new arrivals first",
