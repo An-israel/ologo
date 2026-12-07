@@ -3,9 +3,9 @@
  * a page, collection or policy the store setup creates. The rendered crawl is in tests/e2e/quality.spec.ts.
  */
 import fs from 'node:fs';
-import { COLLECTIONS, MENUS, PAGES, type MenuItemPlan } from '../scripts/lib/store-plan.js';
+import { COLLECTIONS, EXISTING_STORE_COLLECTIONS, MENUS, PAGES, type MenuItemPlan } from '../scripts/lib/store-plan.js';
 
-const collections = new Set(COLLECTIONS.map((c) => c.handle));
+const collections = new Set([...COLLECTIONS.map((c) => c.handle), ...EXISTING_STORE_COLLECTIONS]);
 const pages = new Set(PAGES.map((p) => p.handle));
 const policies = new Set(['privacy-policy', 'terms-of-service', 'refund-policy', 'shipping-policy', 'contact-information']);
 const problems: string[] = [];

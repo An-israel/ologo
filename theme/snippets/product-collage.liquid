@@ -1,0 +1,17 @@
+{%- comment -%}
+  2 x 2 grid of the first four product photos in a collection. Used by the hero and editorial sections
+  when no banner photo has been uploaded, so the space always shows real products.
+  Params: collection, priority (true when it is the page's main image), sizes
+{%- endcomment -%}
+<div class="product-collage">
+  {%- for product in collection.products limit: 4 -%}
+    {%- assign tile_image = product.featured_media.preview_image -%}
+    <a class="product-collage__tile" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if forloop.first and priority -%}
+        {%- render 'image', image: tile_image, sizes: sizes, widths: '240,360,480,640,800', priority: true, alt: '' -%}
+      {%- else -%}
+        {%- render 'image', image: tile_image, sizes: sizes, widths: '240,360,480,640,800', alt: '' -%}
+      {%- endif -%}
+    </a>
+  {%- endfor -%}
+</div>

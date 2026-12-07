@@ -367,3 +367,9 @@ body.has-overlay { overflow: hidden; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .card:hover .card__media .media img:first-child, .button:hover { transform: none !important; }
 }
+
+/* Product photo grid used by the hero and editorial sections when no photo is uploaded */
+.product-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; width: 100%; height: 100%; }
+.product-collage__tile { position: relative; display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--color-border); }
+.product-collage__tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 750px) { .product-collage { gap: 14px; padding: 24px; align-content: center; } }

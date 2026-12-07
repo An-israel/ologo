@@ -7,13 +7,14 @@
         "heading": "Christmas gifts",
         "heading_highlight": "from £10",
         "button_style": "primary",
-        "text": "Jumpers, accessories and stocking fillers, delivered across the UK.",
-        "button_label": "Shop gifts",
-        "button_link": "shopify://collections/gifts",
+        "text": "Accessories, cosy clothing and stocking fillers, delivered across the UK.",
+        "button_label": "Shop Christmas",
+        "button_link": "shopify://collections/christmas-accessories",
         "background": "mint",
-        "button2_label": "New in",
-        "button2_link": "shopify://collections/new-in",
-        "note": "Free UK delivery on orders over £30"
+        "button2_label": "Women's fashion",
+        "button2_link": "shopify://collections/womens-fashion",
+        "note": "Free UK delivery on orders over £30",
+        "collection": "christmas-accessories"
       }
     },
     "categories": {
@@ -22,35 +23,35 @@
         "women": {
           "type": "tile",
           "settings": {
-            "collection": "women",
+            "collection": "womens-fashion",
             "title": "Women"
           }
         },
         "men": {
           "type": "tile",
           "settings": {
-            "collection": "men",
+            "collection": "personal-care",
             "title": "Men"
           }
         },
         "kids": {
           "type": "tile",
           "settings": {
-            "collection": "kids",
+            "collection": "health-care",
             "title": "Kids"
           }
         },
         "beauty": {
           "type": "tile",
           "settings": {
-            "collection": "beauty",
+            "collection": "beauty-example-products",
             "title": "Beauty"
           }
         },
         "gifts": {
           "type": "tile",
           "settings": {
-            "collection": "gifts",
+            "collection": "christmas-accessories",
             "title": "Gifts"
           }
         }
@@ -69,71 +70,64 @@
     "new-in": {
       "type": "featured-collection",
       "settings": {
-        "heading": "New in",
-        "collection": "new-in",
+        "heading": "Women's fashion",
+        "collection": "womens-fashion",
         "limit": 8,
         "quick_add": true,
         "background": "none",
-        "intro": "Fresh styles added every week"
+        "intro": "Our latest styles for women"
       }
     },
     "editorial": {
       "type": "editorial",
       "settings": {
-        "heading": "Winter layers",
-        "text": "<p>Knits, fleeces and coats that work hard on cold mornings and still look good by the evening.</p>",
-        "button_label": "Shop winter layers",
-        "button_link": "shopify://collections/women",
+        "heading": "Menswear for winter",
+        "text": "<p>Easy everyday pieces for cold mornings and weekends, delivered across the UK.</p>",
+        "button_label": "Shop men's fashion",
+        "button_link": "shopify://collections/personal-care",
         "reverse": false,
         "background": "lilac",
-        "eyebrow": "Edit"
+        "eyebrow": "Edit",
+        "collection": "personal-care"
       }
     },
     "gift-finder": {
       "type": "gift-finder",
       "blocks": {
-        "under-15": {
-          "type": "link",
-          "settings": {
-            "collection": "gifts-under-15",
-            "label": "Gifts under £15"
-          }
-        },
-        "under-25": {
-          "type": "link",
-          "settings": {
-            "collection": "gifts-under-25",
-            "label": "Gifts under £25"
-          }
-        },
         "her": {
           "type": "link",
           "settings": {
-            "collection": "gifts-for-her",
+            "collection": "womens-fashion",
             "label": "For her"
           }
         },
         "him": {
           "type": "link",
           "settings": {
-            "collection": "gifts-for-him",
+            "collection": "personal-care",
             "label": "For him"
           }
         },
         "kids": {
           "type": "link",
           "settings": {
-            "collection": "gifts-for-kids",
+            "collection": "health-care",
             "label": "For kids"
+          }
+        },
+        "xmas": {
+          "type": "link",
+          "settings": {
+            "collection": "christmas-accessories",
+            "label": "Christmas accessories"
           }
         }
       },
       "block_order": [
-        "under-15",
-        "under-25",
         "her",
         "him",
-        "kids"
+        "kids",
+        "xmas"
       ],
       "settings": {
         "heading": "Find a gift"
@@ -142,12 +136,12 @@
     "picked": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Picked for you",
-        "collection": "picked-for-you",
+        "heading": "Christmas picks",
+        "collection": "christmas-accessories",
         "limit": 8,
         "quick_add": true,
         "background": "none",
-        "intro": "Our favourite pieces this season"
+        "intro": "Gifts and accessories for the season"
       }
     },
     "reviews": {
@@ -175,22 +169,22 @@
     "promos": {
       "type": "promo-cards",
       "blocks": {
-        "knit": {
+        "women": {
           "type": "card",
           "settings": {
-            "collection": "women-knitwear",
-            "title": "Winter knitwear",
-            "text": "Cosy jumpers and cardigans",
+            "collection": "womens-fashion",
+            "title": "Women's fashion",
+            "text": "Dresses, knitwear and more",
             "label": "New",
             "background": "peach"
           }
         },
-        "under15": {
+        "xmas": {
           "type": "card",
           "settings": {
-            "collection": "gifts-under-15",
-            "title": "Gifts under £15",
-            "text": "Stocking fillers sorted",
+            "collection": "christmas-accessories",
+            "title": "Christmas accessories",
+            "text": "Gifts and stocking fillers",
             "label": "",
             "background": "mint"
           }
@@ -198,17 +192,17 @@
         "men": {
           "type": "card",
           "settings": {
-            "collection": "men",
-            "title": "Menswear",
-            "text": "Hoodies, jeans and more",
+            "collection": "personal-care",
+            "title": "Men's fashion",
+            "text": "Everyday essentials",
             "label": "",
             "background": "lilac"
           }
         }
       },
       "block_order": [
-        "knit",
-        "under15",
+        "women",
+        "xmas",
         "men"
       ],
       "settings": {

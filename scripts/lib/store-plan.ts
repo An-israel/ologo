@@ -187,11 +187,15 @@ export const MENUS: Array<{ handle: string; title: string; items: MenuItemPlan[]
   { handle: 'footer-about', title: 'About', items: [{ title: 'About Ornis', page: 'about' }, { title: 'Accessibility', page: 'accessibility' }, { title: 'Cookie policy', page: 'cookie-policy' }, { title: 'Privacy policy', url: '/policies/privacy-policy' }, { title: 'Terms of service', url: '/policies/terms-of-service' }, { title: 'Refund policy', url: '/policies/refund-policy' }, { title: 'Shipping policy', url: '/policies/shipping-policy' }] },
 ];
 
-/** Collections from the audit that are wrong or leftovers: hidden from the Online Store (never deleted) and redirected. */
+/**
+ * Collections that already exist in the live store (from https://ornis.shop/collections.json, December 2026).
+ * Their handles are odd (personal-care holds Men's Fashion, health-care holds Children's Fashion) but the
+ * products in them are right, and the home page template uses them. Never retire these.
+ */
+export const EXISTING_STORE_COLLECTIONS = ['womens-fashion', 'personal-care', 'health-care', 'christmas-accessories', 'beauty-example-products'];
+
+/** Collections from the audit that are leftovers: hidden from the Online Store (never deleted) and redirected. */
 export const RETIRED_COLLECTIONS: Array<{ handle: string; redirectTo: string }> = [
-  { handle: 'personal-care', redirectTo: '/collections/men' },
-  { handle: 'health-care', redirectTo: '/collections/kids' },
-  { handle: 'beauty-example-products', redirectTo: '/collections/beauty' },
   { handle: 'home-page', redirectTo: '/' },
   { handle: 'fashion-and-apparel', redirectTo: '/collections/women' },
 ];

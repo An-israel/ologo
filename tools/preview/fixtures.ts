@@ -104,6 +104,12 @@ export const COLLECTIONS: Array<{ handle: string; title: string; description: st
   { handle: 'gifts-for-her', title: 'Gifts for her', description: '', filter: (p) => p.tags.includes('gift') && p.tags.includes('gender:women') },
   { handle: 'gifts-for-him', title: 'Gifts for him', description: '', filter: (p) => p.tags.includes('gift') && p.tags.includes('gender:men') },
   { handle: 'gifts-for-kids', title: 'Gifts for kids', description: '', filter: (p) => p.tags.includes('gift') && p.tags.includes('gender:kids') },
+  // Same handles as the live store's existing collections (used by the home page template).
+  { handle: 'womens-fashion', title: "Women's Fashion", description: "Affordable women's clothing delivered across the UK.", filter: (p) => p.tags.includes('gender:women') },
+  { handle: 'personal-care', title: "Men's Fashion", description: "Affordable men's clothing delivered across the UK.", filter: (p) => p.tags.includes('gender:men') },
+  { handle: 'health-care', title: "Children's Fashion", description: "Affordable kids' clothing delivered across the UK.", filter: (p) => p.tags.includes('gender:kids') },
+  { handle: 'christmas-accessories', title: 'Christmas Accessories', description: 'Gifts and stocking fillers for the season.', filter: (p) => p.tags.includes('gift') },
+  { handle: 'beauty-example-products', title: 'Beauty & Wellness Products', description: 'Make-up tools and beauty accessories.', filter: (p) => p.tags.includes('category:beauty') },
   { handle: 'women-knitwear', title: "Women's knitwear", description: '', filter: (p) => p.tags.includes('gender:women') && p.tags.includes('category:knitwear') },
   { handle: 'women-dresses', title: "Women's dresses", description: '', filter: (p) => p.tags.includes('gender:women') && p.tags.includes('category:dresses') },
   { handle: 'women-accessories', title: "Women's accessories", description: '', filter: (p) => p.tags.includes('gender:women') && p.tags.includes('category:accessories') },
