@@ -53,10 +53,10 @@
       {%- if section.settings.text != blank -%}<p class="hero__text">{{ section.settings.text | escape }}</p>{%- endif -%}
       <div class="hero__buttons">
         {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-          <a class="button button--{{ section.settings.button_style }}" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+          <a class="button button--{{ section.settings.button_style }}" href="{% render 'safe-url', url: section.settings.button_link %}">{{ section.settings.button_label | escape }}</a>
         {%- endif -%}
         {%- if section.settings.button2_label != blank and section.settings.button2_link != blank -%}
-          <a class="button button--secondary" href="{{ section.settings.button2_link }}">{{ section.settings.button2_label | escape }}</a>
+          <a class="button button--secondary" href="{% render 'safe-url', url: section.settings.button2_link %}">{{ section.settings.button2_label | escape }}</a>
         {%- endif -%}
       </div>
       {%- if section.settings.note != blank -%}<p class="hero__note">{% render 'icon', name: 'delivery', class: 'icon--small' %}{{ section.settings.note | escape }}</p>{%- endif -%}

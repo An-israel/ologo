@@ -9,6 +9,8 @@
   <ol>
     <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
     {%- case request.page_type -%}
+      {%- when 'index' -%}
+        {%- if template.suffix != blank -%}<li><a href="{% render 'page-url', handle: template.suffix %}" aria-current="page">{% render 'page-content', handle: template.suffix, part: 'title' %}</a></li>{%- endif -%}
       {%- when 'product' -%}
         {%- if crumb_collection -%}<li><a href="{{ crumb_collection.url }}">{{ crumb_collection.title | escape }}</a></li>{%- endif -%}
         <li><a href="{{ product.url }}" aria-current="page">{{ product.title | escape }}</a></li>

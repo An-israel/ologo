@@ -19,7 +19,7 @@
       <div class="announcement__slides">
         {%- for block in section.blocks -%}
           <p data-slide {{ block.shopify_attributes }}{% unless forloop.first %} hidden{% endunless %}>
-            {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}{{ block.settings.text | escape }}{%- endif -%}
+            {%- if block.settings.link != blank -%}<a href="{% render 'safe-url', url: block.settings.link %}">{{ block.settings.text | escape }}</a>{%- else -%}{{ block.settings.text | escape }}{%- endif -%}
           </p>
         {%- endfor -%}
       </div>

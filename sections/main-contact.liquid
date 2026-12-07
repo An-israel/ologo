@@ -1,7 +1,7 @@
 {%- comment -%}
   Contact page: green welcome band, quick-help cards, the form in a card and the ways to reach us beside it,
   then quick answers built from the store's own delivery and returns settings (nothing invented).
-  Help links go to the store page when it exists, otherwise to the matching Shopify policy.
+  Help links go to the store page when it exists, otherwise to the theme's built-in copy of it.
 {%- endcomment -%}
 {%- assign info = shop.metaobjects.shop_info.main -%}
 {%- assign reply = info.response_time.value | default: settings.response_time -%}
@@ -11,14 +11,11 @@
 {%- assign dmin = info.delivery_min_days.value | default: settings.delivery_min_days -%}
 {%- assign dmax = info.delivery_max_days.value | default: settings.delivery_max_days -%}
 
-{%- assign delivery_url = shop.shipping_policy.url -%}
-{%- if pages['delivery'].url != blank -%}{%- assign delivery_url = pages['delivery'].url -%}{%- endif -%}
-{%- assign returns_url = shop.refund_policy.url -%}
-{%- if pages['returns'].url != blank -%}{%- assign returns_url = pages['returns'].url -%}{%- endif -%}
-{%- assign track_url = routes.account_url -%}
-{%- if pages['track-order'].url != blank -%}{%- assign track_url = pages['track-order'].url -%}{%- endif -%}
-{%- assign faq_url = pages['faq'].url -%}
-{%- assign size_url = pages['size-guide'].url -%}
+{%- capture delivery_url -%}{% render 'page-url', handle: 'delivery' %}{%- endcapture -%}
+{%- capture returns_url -%}{% render 'page-url', handle: 'returns' %}{%- endcapture -%}
+{%- capture track_url -%}{% render 'page-url', handle: 'track-order' %}{%- endcapture -%}
+{%- capture faq_url -%}{% render 'page-url', handle: 'faq' %}{%- endcapture -%}
+{%- capture size_url -%}{% render 'page-url', handle: 'size-guide' %}{%- endcapture -%}
 
 <div class="contact-hero">
   {%- render 'breadcrumbs' -%}

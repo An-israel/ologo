@@ -1,8 +1,27 @@
 {%- liquid
-  assign og_title = page_title | default: shop.name
+  assign meta_title = page_title
+  assign meta_description = page_description
   assign og_url = canonical_url | default: request.origin
+  if request.page_type == 'index' and template.suffix != blank
+    comment
+      Built-in store page (/?view=<handle>) shown before the page exists in admin.
+    endcomment
+    capture meta_title
+      render 'page-content', handle: template.suffix, part: 'title'
+    endcapture
+    capture meta_description
+      render 'page-content', handle: template.suffix, part: 'description'
+    endcapture
+    assign meta_title = meta_title | strip
+    assign meta_description = meta_description | strip
+    capture og_url
+      echo request.origin
+      render 'page-url', handle: template.suffix
+    endcapture
+  endif
+  assign og_title = meta_title | default: shop.name
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = meta_description | default: shop.description | default: shop.name
   if request.page_type == 'product'
     assign og_type = 'product'
   elsif request.page_type == 'article'
@@ -14,13 +33,13 @@
   assign share_image = page_image | default: settings.share_image
 -%}
 <title>
-  {{ page_title }}
+  {{ meta_title }}
   {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags.first }}{% endif -%}
   {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- unless meta_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
 </title>
-{%- if page_description -%}
-  <meta name="description" content="{{ page_description | escape }}">
+{%- if meta_description != blank -%}
+  <meta name="description" content="{{ meta_description | escape }}">
 {%- endif -%}
 <meta property="og:site_name" content="{{ shop.name | escape }}">
 <meta property="og:url" content="{{ og_url }}">
@@ -45,7 +64,7 @@
 {%- if request.page_type == 'search' or template.suffix == 'internal' -%}
   <meta name="robots" content="noindex,follow">
 {%- endif -%}
-{%- if request.page_type == 'index' -%}
+{%- if request.page_type == 'index' and template.suffix == blank -%}
   {%- assign org_name = settings.business_name | default: shop.name -%}
   {%- assign site_url = request.origin | append: routes.root_url -%}
   <script type="application/ld+json">

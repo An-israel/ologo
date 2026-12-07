@@ -13,7 +13,7 @@
   <div class="page-width">
     <div class="section-header">
       <h2>{{ section.settings.heading | escape }}</h2>
-      {%- if section.settings.view_all_link != blank -%}<a class="view-all" href="{{ section.settings.view_all_link }}">{{ 'general.view_all' | t }}<span class="visually-hidden">: {{ section.settings.heading | escape }}</span> {% render 'icon', name: 'chevron-right', class: 'icon--small' %}</a>{%- endif -%}
+      {%- if section.settings.view_all_link != blank -%}<a class="view-all" href="{% render 'safe-url', url: section.settings.view_all_link %}">{{ 'general.view_all' | t }}<span class="visually-hidden">: {{ section.settings.heading | escape }}</span> {% render 'icon', name: 'chevron-right', class: 'icon--small' %}</a>{%- endif -%}
     </div>
     <ul class="cat-grid">
       {%- for block in section.blocks -%}

@@ -254,7 +254,8 @@
     "copyright": "© {{ year }} {{ name }}",
     "company_number": "Company number {{ number }}",
     "vat_number": "VAT number {{ number }}",
-    "cookie_preferences": "Cookie preferences"
+    "cookie_preferences": "Cookie preferences",
+    "all_products": "All products"
   },
   "reviews": {
     "heading": "What customers say",

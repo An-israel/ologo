@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_ink }}">
-    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if request.page_type == 'index' and template.suffix != blank -%}<link rel="canonical" href="{{ request.origin }}{% render 'page-url', handle: template.suffix %}">{%- else -%}<link rel="canonical" href="{{ canonical_url }}">{%- endif -%}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
     {%- render 'favicon' -%}

@@ -1,12 +1,32 @@
 {%- comment -%} Delivery facts from shop_info and theme settings, so one edit updates every page. Missing facts are left out. {%- endcomment -%}
+{%- liquid
+  comment
+    Works on a real page, or on the built-in copy at /?view=<handle> before the page exists in admin.
+  endcomment
+  assign page_handle = page.handle | default: template.suffix
+  capture page_heading
+    if page.title != blank
+      echo page.title
+    else
+      render 'page-content', handle: page_handle, part: 'title'
+    endif
+  endcapture
+  capture page_body
+    if page.content != blank
+      echo page.content
+    else
+      render 'page-content', handle: page_handle, part: 'content'
+    endif
+  endcapture
+-%}
 {%- render 'breadcrumbs' -%}
 <div class="section section--tight">
   <div class="page-width page-width--narrow">
-    <h1>{{ page.title | escape }}</h1>
+    <h1>{{ page_heading | strip | escape }}</h1>
     <h2>{{ 'delivery.costs_heading' | t }}</h2>
     {%- render 'delivery-facts' -%}
     {%- render 'christmas-cutoffs' -%}
-    <div class="rte" style="margin-top: 24px">{{ page.content }}</div>
+    <div class="rte" style="margin-top: 24px">{{ page_body }}</div>
   </div>
 </div>
 

@@ -27,4 +27,4 @@
   <li>{{ 'delivery.separate_parcels' | t }}</li>
   {%- if returns != blank -%}<li>{{ 'delivery.returns' | t: days: returns }}</li>{%- endif -%}
 </ul>
-<p><a href="/pages/delivery">{{ 'delivery.read_delivery' | t }}</a> · <a href="/pages/returns">{{ 'delivery.read_returns' | t }}</a></p>
+<p><a href="{% render 'page-url', handle: 'delivery' %}">{{ 'delivery.read_delivery' | t }}</a> · <a href="{% render 'page-url', handle: 'returns' %}">{{ 'delivery.read_returns' | t }}</a></p>

@@ -1,0 +1,114 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Gift guide",
+        "heading": "Presents for everyone,",
+        "heading_highlight": "from £10",
+        "button_style": "primary",
+        "text": "Thoughtful gifts for her, for him and for the kids, delivered across the UK.",
+        "button_label": "Shop Christmas accessories",
+        "button_link": "shopify://collections/christmas-accessories",
+        "background": "peach",
+        "button2_label": "",
+        "button2_link": "",
+        "note": ""
+      }
+    },
+    "finder": {
+      "type": "gift-finder",
+      "blocks": {
+        "christmas": {
+          "type": "link",
+          "settings": {
+            "collection": "christmas-accessories",
+            "label": "Christmas accessories"
+          }
+        },
+        "her": {
+          "type": "link",
+          "settings": {
+            "collection": "womens-fashion",
+            "label": "For her"
+          }
+        },
+        "him": {
+          "type": "link",
+          "settings": {
+            "collection": "personal-care",
+            "label": "For him"
+          }
+        },
+        "kids": {
+          "type": "link",
+          "settings": {
+            "collection": "health-care",
+            "label": "For kids"
+          }
+        },
+        "beauty": {
+          "type": "link",
+          "settings": {
+            "collection": "beauty-example-products",
+            "label": "Beauty gifts"
+          }
+        }
+      },
+      "block_order": [
+        "christmas",
+        "her",
+        "him",
+        "kids",
+        "beauty"
+      ],
+      "settings": {
+        "heading": "Shop gifts by budget and person"
+      }
+    },
+    "christmas": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Christmas accessories",
+        "collection": "christmas-accessories",
+        "limit": 4,
+        "quick_add": true
+      }
+    },
+    "her": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "For her",
+        "collection": "womens-fashion",
+        "limit": 4,
+        "quick_add": true
+      }
+    },
+    "him": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "For him",
+        "collection": "personal-care",
+        "limit": 4,
+        "quick_add": true
+      }
+    },
+    "kids": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "For kids",
+        "collection": "health-care",
+        "limit": 4,
+        "quick_add": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "finder",
+    "christmas",
+    "her",
+    "him",
+    "kids"
+  ]
+}

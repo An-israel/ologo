@@ -1,0 +1,6 @@
+{%- comment -%}
+  URL for a store page by handle. Uses the real page when it exists in Shopify admin,
+  otherwise the theme's built-in copy of it (/?view=<handle>), so the link never shows a 404.
+  Usage: {% render 'page-url', handle: 'about' %}
+{%- endcomment -%}
+{%- if pages[handle].url != blank -%}{{ pages[handle].url }}{%- else -%}{{ routes.root_url }}?view={{ handle }}{%- endif -%}
