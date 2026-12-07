@@ -1,1 +1,7 @@
 extends: theme-check:recommended
+
+# Generated per-product SEO lookups are one flat case statement (one branch per product).
+LiquidComplexity:
+  ignore:
+    - snippets/product-seo-1.liquid
+    - snippets/product-seo-2.liquid

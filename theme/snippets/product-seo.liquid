@@ -1,0 +1,10 @@
+{%- comment -%}
+  Per-product SEO and AEO copy (title, meta, description, faq), generated into product-seo-1/2.liquid.
+  Usage: {% render 'product-seo', handle: product.handle, part: 'meta' %}. Prints nothing for unknown products.
+{%- endcomment -%}
+{%- assign first_letter = handle | slice: 0 -%}
+{%- if 'abcdefghijkl' contains first_letter -%}
+  {%- render 'product-seo-1', handle: handle, part: part -%}
+{%- else -%}
+  {%- render 'product-seo-2', handle: handle, part: part -%}
+{%- endif -%}
