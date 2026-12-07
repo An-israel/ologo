@@ -163,16 +163,6 @@
       <span><span class="visually-hidden">{{ 'delivery.estimate_label' | t }}: </span><span data-estimate-text></span></span>
     </delivery-estimate>
 
-    {%- if settings.show_multibuy and settings.multibuy_tiers != blank -%}
-      <div class="multibuy">
-        <p class="multibuy__heading">{%- render 'icon', name: 'gift', class: 'icon--small' -%}{{ settings.multibuy_heading | escape }}</p>
-        <ul class="multibuy__tiers">
-          {%- assign tiers = settings.multibuy_tiers | newline_to_br | split: '<br />' -%}
-          {%- for tier in tiers -%}{%- assign t = tier | strip -%}{%- if t != blank -%}<li>{{ t | escape }}</li>{%- endif -%}{%- endfor -%}
-        </ul>
-      </div>
-    {%- endif -%}
-
     <ul class="trust-list product__trust">
       {%- if threshold_pence > 0 -%}<li>{% render 'icon', name: 'delivery', class: 'icon--small' %}{%- assign threshold_money = threshold_pence | money_without_trailing_zeros -%}<span>{{ 'products.free_delivery_over' | t: amount: threshold_money }}</span></li>{%- endif -%}
       {%- if returns_days != blank -%}<li>{% render 'icon', name: 'returns', class: 'icon--small' %}<span>{{ 'products.returns_window' | t: days: returns_days }}</span></li>{%- endif -%}
