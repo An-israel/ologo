@@ -8,7 +8,7 @@
         "msg-delivery": {
           "type": "announcement",
           "settings": {
-            "text": "Free UK delivery on orders over £30",
+            "text": "Free UK delivery on orders over £50",
             "link": "shopify://pages/delivery"
           }
         },
@@ -49,7 +49,7 @@
           "type": "point",
           "settings": {
             "icon": "delivery",
-            "title": "Free UK delivery over £30",
+            "title": "Free UK delivery over £50",
             "text": "Standard delivery £4.99",
             "link": "shopify://pages/delivery"
           }
