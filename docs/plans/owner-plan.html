@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ornis Growth Plan</title>
+<style>
+:root{--ink:#111827;--muted:#4B5563;--line:#E5E7EB;--brand:#047857;--deep:#064E3B;--bg:#FFFFFF;--soft:#F0FDF4;--peach:#FFF7ED;--accent:#C2410C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#F3F4F6;--muted:#9CA3AF;--line:#374151;--brand:#34D399;--deep:#A7F3D0;--bg:#0B1210;--soft:#10201A;--peach:#24170C;--accent:#FDBA74}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}h1{font-size:2rem;color:var(--deep);margin:0 0 4px}
+h2{color:var(--deep);margin-top:48px;padding-top:8px;border-top:2px solid var(--line)}h3{margin-top:28px}
+.muted{color:var(--muted)}.box{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:16px 18px;margin:16px 0}
+.box.warm{background:var(--peach)}.table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft)}ol li,ul li{margin:6px 0}a{color:var(--brand)}nav ul{columns:2;padding-left:18px}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--deep);color:var(--bg)}
+</style>
+</head>
+<body><main>
+<h1>Ornis growth plan</h1>
+<p class="muted">Answers to the owner's review: discounts for buying more, a minimum order for resellers, faster delivery, and new beauty products. Written December 2026. Read it with the price comparison report (docs/pricing/price-comparison.html).</p>
+<nav aria-label="Contents"><ul>
+<li><a href="#discounts">1. Discounts for buying more</a></li>
+<li><a href="#moq">2. Reseller minimum order (MOQ)</a></li>
+<li><a href="#delivery">3. Faster delivery, fewer cancellations</a></li>
+<li><a href="#beauty">4. Beauty products to add</a></li>
+<li><a href="#done">5. Already done on the website</a></li>
+<li><a href="#steps">6. Your checklist</a></li>
+</ul></nav>
+
+<h2 id="discounts">1. Discounts for buying more</h2>
+<p>The price report shows many items cost more than similar items on Amazon and Shein. A multi-buy discount gives customers a reason to buy more from us in one go, and it lifts the average order towards the £50 free delivery line.</p>
+<div class="box"><strong>Check the margin first.</strong> For each product: our price minus supplier cost minus delivery cost (if we pay it) minus about 3% card fees. A discount must leave money after all of these. If an item makes less than £5 profit, leave it out of the discounts.</div>
+
+<h3>Recommended structure: one simple ladder across the shop</h3>
+<div class="table"><table>
+<thead><tr><th>Items in the bag</th><th>Discount</th><th>Example on £24 items</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Full price</td><td>£24.00</td><td>Normal price.</td></tr>
+<tr><td>2 to 3</td><td>10% off</td><td>2 items: £43.20 (save £4.80)</td><td>Easy first step. Two items plus one more usually passes £50 for free delivery.</td></tr>
+<tr><td>4 to 9</td><td>15% off</td><td>4 items: £81.60 (save £14.40)</td><td>Rewards family and gift orders, especially at Christmas.</td></tr>
+<tr><td>10 or more of the same product</td><td>20% off</td><td>10 items: £192.00 (save £48)</td><td>For group gifts, schools, events and small resellers.</td></tr>
+</tbody></table></div>
+
+<h3>How to set it up in Shopify (about 10 minutes)</h3>
+<ol>
+<li><strong>Discounts &gt; Create discount &gt; Amount off products</strong>. Method: <em>Automatic discount</em>. Title: <em>Multi-buy 10%</em>.</li>
+<li>Value: 10%. Applies to: all products (or chosen collections). Minimum purchase requirement: <em>Minimum quantity of items: 2</em>.</li>
+<li>Combinations: leave <em>Product discounts</em> unticked so the ladder steps never stack.</li>
+<li>Save. Repeat for <em>Multi-buy 15%</em> with minimum 4 items.</li>
+<li>For 20% on 10 of the same product, Shopify's built-in automatic discounts count all items together, not one product. Use a free or low-cost volume-pricing app (search the Shopify App Store for "volume discount" or "quantity breaks"). Set: one product, quantity 10 and more, 20% off. Approve the app's cost before installing.</li>
+<li>When live, go to <strong>Online Store &gt; Themes &gt; Customise &gt; Theme settings &gt; Multi-buy discounts</strong> and turn on <em>Show multi-buy discounts on product pages</em>. The theme then shows the ladder under the price. It stays hidden until you turn it on, so we never advertise a discount that does not exist.</li>
+</ol>
+<p class="muted">Keep it honest: no fake "was" prices and no countdown timers. A real discount for buying more is fine under UK consumer law.</p>
+
+<h2 id="moq">2. Reseller minimum order (MOQ)</h2>
+<p>Resellers want a lower unit price and will accept rules in return. Keep trade separate from normal shoppers.</p>
+<div class="table"><table>
+<thead><tr><th>Rule</th><th>Suggested setting</th></tr></thead>
+<tbody>
+<tr><td>Minimum order</td><td>10 units per product (any sizes or colours of that product), and at least £150 per order.</td></tr>
+<tr><td>Trade price</td><td>25% off the retail price. Never below supplier cost plus £3 per unit.</td></tr>
+<tr><td>Payment</td><td>Paid in full at checkout. No Klarna on trade orders.</td></tr>
+<tr><td>Delivery</td><td>Free UK delivery. Dispatch may take 2 extra working days for larger quantities.</td></tr>
+<tr><td>Returns</td><td>Faulty or wrong items only. Change-of-mind returns do not apply to business buyers.</td></tr>
+<tr><td>Who qualifies</td><td>Customers who apply and are approved (ask for business name and what they sell).</td></tr>
+</tbody></table></div>
+<h3>How to run it without Shopify Plus</h3>
+<ol>
+<li>Resellers apply through the Contact page. The topic <em>Trade or bulk order</em> is now on the form.</li>
+<li>When you approve one: <strong>Customers &gt; open the customer &gt; Tags &gt; add <em>trade</em></strong>.</li>
+<li><strong>Customers &gt; Segments &gt; Create segment</strong>: <code>customer_tags CONTAINS 'trade'</code>. Name it <em>Trade customers</em>.</li>
+<li><strong>Discounts &gt; Create discount &gt; Amount off products &gt; Discount code</strong>, code <em>TRADE25</em>, 25%. Eligibility: <em>Specific customer segments: Trade customers</em>. Minimum: quantity 10 items. Minimum purchase amount: £150. Tick <em>Limit to one use per customer</em> only if you want to approve each order.</li>
+<li>Email the code to the approved reseller. Other customers cannot use it, because it only works for that segment when they are signed in.</li>
+</ol>
+<p class="muted">Shopify's full B2B features (price lists, net terms) need Shopify Plus. The steps above give 90% of the benefit on the current plan.</p>
+
+<h2 id="delivery">3. Faster delivery, fewer cancellations</h2>
+<p>Customers cancel when they wait two weeks with no news. Speed and communication both matter. Fix both.</p>
+<h3>Make it faster</h3>
+<ol>
+<li><strong>Move the best sellers to UK-stocked suppliers.</strong> Check the last 60 days of orders and pick the top 10 products. Look for the same or a similar item with UK warehouse stock: CJdropshipping lists a UK warehouse with 2 to 5 day delivery for selected products, and Avasam is a UK-based supplier platform quoting 4 to 5 days. On AliExpress, filter by <em>Ships from: United Kingdom</em>. Ask each supplier for their real dispatch and delivery times and order a sample first.</li>
+<li><strong>Hold a little stock of the top 5.</strong> Buy 10 to 20 units of each of the five best sellers in bulk (cheaper per unit) and send them from home or a small UK fulfilment service. These ship next working day.</li>
+<li><strong>Place supplier orders the same day.</strong> Turn on automatic order placing in the supplier app, or place orders every morning. A day lost here is a day added to every order.</li>
+<li><strong>Use the fastest tracked shipping option</strong> the supplier offers for UK orders (for example AliExpress Standard or the supplier's UK line), even if it costs a little more. Build the cost into the price.</li>
+<li><strong>Drop slow suppliers.</strong> Any supplier averaging more than 12 days to delivery for two months gets replaced.</li>
+</ol>
+<h3>Make waiting easier</h3>
+<ol>
+<li><strong>Say the real delivery time before checkout.</strong> In the theme settings, fill <em>Delivery and returns &gt; default delivery min and max days</em>. Every product page then shows "Estimated delivery: [date] to [date]". For UK-stocked items, set the faster range in that product's delivery metafields.</li>
+<li><strong>Send updates.</strong> Shopify Email or Flow: order confirmation (already sent), "your order is with our supplier" on day 1, the shipping email with tracking, and a friendly update on day 7 if it has not arrived.</li>
+<li><strong>Flow alert for slow orders.</strong> Shopify Flow: when an order is not fulfilled after 3 working days, email the operator and the owner so they can chase the supplier. Steps are in docs/STORE_SETUP_CHECKLIST.md, section 10.</li>
+<li><strong>Offer a choice, not a refund fight.</strong> If a customer asks to cancel before dispatch, cancel at once. If after dispatch, offer a small discount code for their next order to wait. Both keep reviews positive.</li>
+</ol>
+
+<h2 id="beauty">4. Beauty products to add</h2>
+<div class="box warm"><span class="tag">Important</span> Creams, serums, foundations and lip products are <em>cosmetics</em>. In Great Britain every cosmetic must have a UK Responsible Person, be notified on the government's SCPN service before sale, and carry that person's UK name and address on the label. Imported supplier cosmetics usually do not meet this, and selling them can bring a fine. Several cosmetics and food supplements are already listed in the shop. Hide them until their paperwork is checked. The products below are beauty <em>tools and accessories</em>, which are not cosmetics, so they can be sold safely.</div>
+<div class="table"><table>
+<thead><tr><th>Product idea</th><th>Typical UK marketplace price</th><th>Suggested Ornis price</th><th>Why it sells</th><th>Search terms (AliExpress, CJ)</th></tr></thead>
+<tbody>
+<tr><td>Make-up brush set with case (10 to 14 pieces)</td><td>£7 to £15 (Amazon UK)</td><td>£14.99</td><td>Best-known gift, light and cheap to post.</td><td>"makeup brush set case 12pcs"</td></tr>
+<tr><td>Satin pillowcase</td><td>£8 to £15</td><td>£12.99</td><td>Pairs with our satin bonnets. Hair and skin care without being a cosmetic.</td><td>"satin pillowcase hair"</td></tr>
+<tr><td>Heatless curling ribbon set</td><td>£6 to £12</td><td>£9.99</td><td>Popular on social media, tiny parcel.</td><td>"heatless curling rod headband"</td></tr>
+<tr><td>Claw clips and scrunchie set</td><td>£5 to £12</td><td>£8.99</td><td>Low cost, easy add-on to reach £50.</td><td>"claw clip set matte"</td></tr>
+<tr><td>Gua sha and face roller set</td><td>£6 to £15</td><td>£12.99</td><td>Giftable, no ingredients, no SCPN.</td><td>"gua sha roller set"</td></tr>
+<tr><td>Reusable make-up remover pads</td><td>£5 to £10</td><td>£7.99</td><td>Eco-friendly, repeat buys.</td><td>"reusable makeup remover pads"</td></tr>
+<tr><td>Silk-feel sleep eye mask</td><td>£5 to £12</td><td>£8.99</td><td>Bundles with bonnet and pillowcase as a sleep set.</td><td>"satin eye mask sleep"</td></tr>
+<tr><td>Make-up bag or travel organiser</td><td>£7 to £15</td><td>£12.99</td><td>Gift item, fits with brush sets.</td><td>"makeup bag travel organiser"</td></tr>
+<tr><td>Detangling hair brush</td><td>£5 to £12</td><td>£9.99</td><td>Everyday need for women and kids.</td><td>"detangling brush wet"</td></tr>
+<tr><td>Spa headband and wrist towel set</td><td>£5 to £10</td><td>£7.99</td><td>Cheap add-on, matches skincare routines.</td><td>"spa headband wristband set"</td></tr>
+<tr><td>Eyelash curler with refill pads</td><td>£4 to £10</td><td>£7.99</td><td>Small, cheap to post, steady seller.</td><td>"eyelash curler refill"</td></tr>
+<tr><td>Nail care kit (stainless steel)</td><td>£4 to £14</td><td>£11.99</td><td>We already list one. Add a cheaper 7-piece version.</td><td>"manicure set 7pcs case"</td></tr>
+</tbody></table></div>
+<p class="muted">Prices are typical UK marketplace ranges from searches in December 2026. Check each supplier's cost before listing: aim for a supplier cost of no more than 40% of our price. Avoid mains electrical beauty devices (hair dryers, LED masks) unless the supplier provides UKCA or CE paperwork and a UK plug.</p>
+<h3>Sleep and hair bundle idea</h3>
+<p>Satin bonnet (already in the shop) + satin pillowcase + eye mask as one "Sleep set" at a bundle price. It is a ready-made Christmas gift and passes £30 to £50 in one click.</p>
+
+<h2 id="done">5. Already done on the website</h2>
+<ul>
+<li>Free delivery now starts at £50 everywhere on the site. Change the matching rate in <strong>Settings &gt; Shipping and delivery</strong> (free when the order is £50 and up).</li>
+<li>Every page that showed "Page not found" now works: About, Delivery, Returns, Size guide, FAQ, Track my order, Gift guide, Accessibility and Cookie policy. The footer is back on every page.</li>
+<li>New contact page with topics, quick help cards and quick answers. Resellers can pick <em>Trade or bulk order</em>.</li>
+<li>SEO and AEO for all 156 products: search title, description, questions and answers with Google FAQ data, and a clean written description wherever the old one was a raw supplier list. See docs/seo/product-seo.md.</li>
+<li>Price comparison for all 156 products against Amazon UK, eBay UK and Shein UK.</li>
+<li>Multi-buy discount message on product pages, ready to switch on once the discounts exist in Shopify.</li>
+</ul>
+
+<h2 id="steps">6. Your checklist</h2>
+<ol>
+<li>Shipping rate: free over £50 (Settings &gt; Shipping and delivery).</li>
+<li>Hide the cosmetics and supplements until their UK paperwork is checked.</li>
+<li>Read the price report and decide prices for the "well above market" items.</li>
+<li>Create the multi-buy discounts, then switch on the theme message.</li>
+<li>Create the trade segment and TRADE25 code.</li>
+<li>Pick the top 10 sellers and find UK-stocked suppliers. Order samples.</li>
+<li>Fill the default delivery days in the theme settings.</li>
+<li>Choose 5 beauty accessories from section 4 and list them.</li>
+</ol>
+</main></body>
+</html>

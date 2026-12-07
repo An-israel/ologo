@@ -86,7 +86,7 @@
 
       <fieldset class="contact-topics">
         <legend>{{ 'contact.topic' | t }}</legend>
-        {%- assign topics = 'contact.topic_order,contact.topic_delivery,contact.topic_return,contact.topic_product,contact.topic_other' | split: ',' -%}
+        {%- assign topics = 'contact.topic_order,contact.topic_delivery,contact.topic_return,contact.topic_product,contact.topic_trade,contact.topic_other' | split: ',' -%}
         {%- for key in topics -%}
           {%- assign label = key | t -%}
           <label class="contact-topic">

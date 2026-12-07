@@ -806,16 +806,16 @@ Generated from the live catalogue (156 products) by `tools/seo/build_product_seo
   - **How long does delivery take?** We prepare your order within 3 working days and email you a tracking link when it ships. Standard UK delivery is free on orders over £50.
   - **Can I return it?** Yes. You can return unworn items within 14 days of delivery. Contact us with your order number to start a return.
 
-### AUTUMN NEW COMMUTER WOMEN SOLID COLOR OUTERWEAR
+### Women's Lace-Trim Two-Piece Dress Set
 
 - Handle: `autumn-new-commuter-women-solid-color-outerwear-round-neck-lace-splicing-dress-two-piece-set` · Not in a collection
-- SEO title (55): AUTUMN NEW COMMUTER WOMEN SOLID COLOR OUTERWEAR | Ornis
-- Meta description (113): AUTUMN NEW COMMUTER WOMEN SOLID COLOR OUTERWEAR. From £26.58 at Ornis. Free UK delivery over £50, 14-day returns.
+- SEO title (45): Women's Lace-Trim Two-Piece Dress Set | Ornis
+- Meta description (154): Women's Lace-Trim Two-Piece Dress Set, 3 colours, sizes S to XXL, polyester and elastane. From £26.58 at Ornis. Free UK delivery over £50, 14-day returns.
 - Description: new, written from the spec list
 - Questions and answers:
-  - **What sizes are available for the AUTUMN NEW COMMUTER WOMEN SOLID COLOR OUTERWEAR?** Sizes available: S, M, L, XL and XXL. Check the size chart in the product photos before you order.
+  - **What sizes are available for the Women's Lace-Trim Two-Piece Dress Set?** Sizes available: S, M, L, XL and XXL. Check the size chart in the product photos before you order.
   - **How many colours are there?** There are 3 colours: YELLOW, WHITE and Burgundy.
-  - **What material is used for the AUTUMN NEW COMMUTER WOMEN SOLID COLOR OUTERWEAR?** The supplier lists the material as polyester and elastane.
+  - **What material is used for the Women's Lace-Trim Two-Piece Dress Set?** The supplier lists the material as polyester and elastane.
   - **How long does delivery take?** We prepare your order within 3 working days and email you a tracking link when it ships. Standard UK delivery is free on orders over £50.
   - **Can I return it?** Yes. You can return unworn items within 14 days of delivery. Contact us with your order number to start a return.
 

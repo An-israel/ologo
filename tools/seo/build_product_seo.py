@@ -33,7 +33,7 @@ MANUAL_NAMES = {
     'autumn-fashion-knitted-pullover': "Women's Loose Knit Pullover with Asymmetric Hem",
     'autumn-new-women-s-floral-decoration': "Women's Floral Button-Up Knit Vest",
     'autumn-new-women-t-shirt': "Women's Slim-Fit Long-Sleeve Scoop-Neck T-Shirt",
-    'autumn-new-commuter-women-solid-color-outerwear-round-neck-lace-splicing-dress-two-piece-set-1': "Women's Lace-Trim Two-Piece Dress Set",
+    'autumn-new-commuter-women': "Women's Lace-Trim Two-Piece Dress Set",
     'women-s-thermal-underwear': "Women's Seamless Thermal Underwear Set",
     'womens-thermal-underwear': "Women's Seamless Thermal Underwear Set",
     'autumn-elegant-women-pajamas': "Women's Belted V-Neck Satin Robe",

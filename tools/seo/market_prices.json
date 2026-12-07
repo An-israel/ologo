@@ -1,0 +1,441 @@
+{
+ "_note": "Prices of similar new items found by web search on the date checked. Snapshot only; marketplace prices change daily.",
+ "_checked": "2026-12-07",
+ "kids_tee_shorts": {
+  "label": "Kids' T-shirt and shorts set",
+  "amazon": [
+   5.29,
+   15.37,
+   "https://www.amazon.co.uk/2-Piece-T-Shirt-Shorts-Summer-Lightweight/dp/B0GHQ17WYG"
+  ],
+  "ebay": [
+   8.99,
+   8.99,
+   "https://www.ebay.co.uk/itm/194012995876"
+  ],
+  "shein": [
+   3.99,
+   3.99,
+   "https://www.shein.co.uk/category/Boys-Sets-sc-00809161.html"
+  ]
+ },
+ "kids_tracksuit": {
+  "label": "Kids' hoodie and joggers set",
+  "amazon": [
+   7.99,
+   19.99,
+   "https://www.amazon.co.uk/boys-jogger-set/s?k=boys+jogger+set"
+  ],
+  "ebay": [
+   8.95,
+   12.95,
+   "https://www.ebay.co.uk/itm/267353851840"
+  ]
+ },
+ "girls_sets": {
+  "label": "Girls' two-piece set",
+  "amazon": [
+   9.07,
+   12.37,
+   "https://www.amazon.co.uk/Breathable-Cotton-Trousers-Relaxed-Childrens/dp/B0H5KG9TSL"
+  ]
+ },
+ "kids_jackets": {
+  "label": "Kids' denim, bomber or varsity jacket",
+  "amazon": [
+   12.99,
+   20.41,
+   "https://www.amazon.co.uk/Varsity-Jacket-Bomber-Baseball-Pocket/dp/B0B9S5VH8Y"
+  ],
+  "ebay": [
+   7.44,
+   7.44,
+   "https://www.ebay.co.uk/shop/boys-bomber-jacket?_nkw=boys+bomber+jacket"
+  ],
+  "shein": [
+   5.0,
+   12.0,
+   "https://www.shein.co.uk/style/Boys-Bomber-Jackets-sc-00129955.html"
+  ]
+ },
+ "men_knit": {
+  "label": "Men's knit cardigan or jumper",
+  "amazon": [
+   10.29,
+   34.5,
+   "https://www.amazon.co.uk/mens-knitwear-cardigans/s?k=mens+knitwear+cardigans"
+  ]
+ },
+ "men_tee": {
+  "label": "Men's graphic or oversized T-shirt",
+  "amazon": [
+   16.49,
+   19.58,
+   "https://www.amazon.co.uk/Premium-Oversized-Graphic-T-Shirt-Heavyweight/dp/B0GRRP53BH"
+  ],
+  "ebay": [
+   10.66,
+   15.99,
+   "https://www.ebay.co.uk/itm/285194767163"
+  ]
+ },
+ "women_knit_vest": {
+  "label": "Women's knit vest",
+  "amazon": [
+   6.42,
+   29.53,
+   "https://www.amazon.co.uk/sleeveless-knitwear-women/s?k=sleeveless+knitwear+women"
+  ]
+ },
+ "women_knit_sweater": {
+  "label": "Women's knit cardigan or jumper",
+  "amazon": [
+   35.99,
+   45.22,
+   "https://www.amazon.co.uk/Cardigans-Sweater-Lightweight-Pullover-Collared/dp/B0H9SCGHPG"
+  ],
+  "shein": [
+   11.0,
+   19.0,
+   "https://www.shein.co.uk/style/Cardigan-Sweaters-sc-00100987.html"
+  ]
+ },
+ "satin_robe": {
+  "label": "Women's satin robe",
+  "amazon": [
+   6.59,
+   36.99,
+   "https://www.amazon.co.uk/satin-kimonos-women/s?k=satin+kimonos+for+women"
+  ]
+ },
+ "satin_bonnet": {
+  "label": "Satin sleep bonnet",
+  "amazon": [
+   5.99,
+   16.92,
+   "https://www.amazon.co.uk/WEIPAO-Silk-Satin-Bonnet-Reversible/dp/B0BZNY7ZQ5"
+  ],
+  "shein": [
+   2.67,
+   2.67,
+   "https://m.shein.co.uk/1pc-Satin-Silk-Bonnet-For-Men-Reversible-Sleep-Cap-Hair-Bonnet-For-Sleeping-Satin-Bonnets-For-All-Hair-Types-p-28893913.html"
+  ]
+ },
+ "thermal_set": {
+  "label": "Women's thermal underwear set",
+  "amazon": [
+   19.99,
+   22.99,
+   "https://www.amazon.co.uk/Womens-Seamless-Thermal-Underwear-Weather/dp/B0G934PMRY"
+  ],
+  "ebay": [
+   8.4,
+   11.9,
+   "https://www.ebay.co.uk/itm/136665343598"
+  ]
+ },
+ "women_fleece_hoodie": {
+  "label": "Women's plaid fleece zip hoodie",
+  "amazon": [
+   10.09,
+   15.99,
+   "https://www.amazon.co.uk/plaid-hooded-jacket-women/s?k=plaid+hooded+jacket+women"
+  ],
+  "ebay": [
+   9.6,
+   12.77,
+   "https://www.ebay.co.uk/b/bn_7073663732"
+  ]
+ },
+ "men_gilet": {
+  "label": "Men's fleece-lined gilet",
+  "amazon": [
+   12.15,
+   28.99,
+   "https://www.amazon.co.uk/Outerwear-Lightweight-Sleeveless-Pockets-Outdoor/dp/B0DHVJLHL3"
+  ],
+  "ebay": [
+   11.95,
+   59.99,
+   "https://www.ebay.co.uk/b/bn_7024856501"
+  ]
+ },
+ "women_two_piece_dress": {
+  "label": "Women's two-piece dress set",
+  "amazon": [
+   18.88,
+   50.99,
+   "https://www.amazon.co.uk/ladies-2-piece-dress-set/s?k=ladies+2+piece+dress+set"
+  ],
+  "ebay": [
+   11.69,
+   11.69,
+   "https://www.ebay.co.uk/itm/134828798368"
+  ]
+ },
+ "christmas_jumper": {
+  "label": "Christmas jumper or T-shirt",
+  "amazon": [
+   9.98,
+   17.28,
+   "https://www.amazon.co.uk/Matching-Christmas-Sweaters/s?k=Matching+Christmas+Sweaters"
+  ]
+ },
+ "christmas_hat": {
+  "label": "Knitted Christmas beanie",
+  "amazon": [
+   4.99,
+   11.99,
+   "https://www.amazon.co.uk/VEYLIN-Christmas-Knitted-Pom-Pom-Festive/dp/B0FHW3JKN1"
+  ],
+  "ebay": [
+   6.49,
+   9.99,
+   "https://www.ebay.co.uk/itm/137908044909"
+  ]
+ },
+ "christmas_brooch": {
+  "label": "Christmas brooch",
+  "amazon": [
+   4.99,
+   7.99,
+   "https://www.amazon.co.uk/Christmas-Brooch-Snowman-Jingle-Wreath/dp/B0BP9M4T1J"
+  ],
+  "ebay": [
+   4.61,
+   4.61,
+   "https://www.ebay.co.uk/itm/198720155140"
+  ]
+ },
+ "santa_costume": {
+  "label": "Santa cape or costume",
+  "amazon": [
+   10.99,
+   17.88,
+   "https://www.amazon.co.uk/ILUFAM-Adult-Christmas-Cape-Costume/dp/B0BLNF9HFC"
+  ]
+ },
+ "christmas_decor": {
+  "label": "Christmas wreath or decoration",
+  "amazon": [
+   4.85,
+   19.63,
+   "https://www.amazon.co.uk/Lighted-Nativity-Christmas-Ornament-Decoration/dp/B0CDCBSMSK"
+  ]
+ },
+ "fur_gloves": {
+  "label": "Women's fur-trim knit gloves",
+  "amazon": [
+   6.49,
+   14.99,
+   "https://www.amazon.co.uk/Faux-Fur-Gloves/s?k=Faux+Fur+Gloves"
+  ],
+  "ebay": [
+   3.49,
+   44.23,
+   "https://www.ebay.co.uk/b/bn_1535327"
+  ]
+ },
+ "christmas_socks": {
+  "label": "Christmas socks",
+  "amazon": [
+   2.79,
+   6.98,
+   "https://www.amazon.co.uk/Christmas-Reindeer-Snowman-Gingerbread-Footwear/dp/B0FKZ7LYFW"
+  ],
+  "ebay": [
+   1.99,
+   1.99,
+   "https://www.ebay.co.uk/b/bn_7006248450"
+  ]
+ },
+ "christmas_headband": {
+  "label": "Christmas headband",
+  "amazon": [
+   13.29,
+   14.99,
+   "https://www.amazon.co.uk/Blue-Planet-Fancy-Dress-Christmas/dp/B0DMWPRX8J"
+  ]
+ },
+ "men_trousers": {
+  "label": "Men's corduroy or linen trousers",
+  "amazon": [
+   8.59,
+   25.99,
+   "https://www.amazon.co.uk/Corduroy-Trousers-Elasticated-Drawstring-Straight/dp/B0FJD3W6KZ"
+  ]
+ },
+ "men_shirt": {
+  "label": "Men's cotton-linen or denim shirt",
+  "amazon": [
+   14.99,
+   24.63,
+   "https://www.amazon.co.uk/linen-shirts-men-Clothing/s?k=linen+shirts+men"
+  ],
+  "ebay": [
+   14.99,
+   26.0,
+   "https://www.ebay.co.uk/b/bn_3599288"
+  ]
+ },
+ "men_jacket": {
+  "label": "Men's winter or faux leather jacket",
+  "amazon": [
+   25.99,
+   55.99,
+   "https://www.amazon.co.uk/men-faux-leather-jacket/s?k=men+faux+leather+jacket"
+  ],
+  "ebay": [
+   39.99,
+   44.99,
+   "https://www.ebay.co.uk/shop/leather-jacket-hooded?_nkw=leather+jacket+hooded"
+  ]
+ },
+ "blazer": {
+  "label": "Velvet or casual blazer",
+  "amazon": [
+   24.99,
+   42.99,
+   "https://www.amazon.co.uk/mens-velvet-blazer/s?k=mens+velvet+blazer"
+  ],
+  "ebay": [
+   38.0,
+   85.0,
+   "https://www.ebay.co.uk/b/bn_7077951626"
+  ]
+ },
+ "men_jeans": {
+  "label": "Men's jeans or shorts",
+  "amazon": [
+   5.57,
+   18.5,
+   "https://www.amazon.co.uk/mens-stretch-jeans-slim-fit/s?k=mens+stretch+jeans+slim+fit"
+  ]
+ },
+ "girls_coat_dress": {
+  "label": "Girls' trench coat or dress set",
+  "amazon": [
+   11.99,
+   31.99,
+   "https://www.amazon.co.uk/trench-coat-girls/s?k=trench+coat+for+girls"
+  ],
+  "ebay": [
+   2.0,
+   15.0,
+   "https://www.ebay.co.uk/b/bn_7023443730"
+  ]
+ },
+ "kids_joggers": {
+  "label": "Kids' fleece-lined joggers or jeans",
+  "amazon": [
+   4.99,
+   11.21,
+   "https://www.amazon.co.uk/boys-fleece-lined-joggers/s?k=boys+fleece+lined+joggers"
+  ]
+ },
+ "leggings_lounge": {
+  "label": "Leggings or lounge set",
+  "amazon": [
+   6.59,
+   21.99,
+   "https://www.amazon.co.uk/StaySlim-Seamless-Leggings-Scrunch-Lifting/dp/B09VKZK4JN"
+  ],
+  "ebay": [
+   14.95,
+   19.99,
+   "https://www.ebay.co.uk/itm/203967582182"
+  ]
+ },
+ "makeup_brushes": {
+  "label": "Make-up brush set",
+  "amazon": [
+   6.99,
+   14.99,
+   "https://www.amazon.co.uk/EmaxDesign-Professional-Synthetic-Foundation-Concealer/dp/B00FZKB51S"
+  ],
+  "ebay": [
+   2.79,
+   4.99,
+   "https://www.ebay.co.uk/itm/295208171607"
+  ]
+ },
+ "nose_trimmer": {
+  "label": "Nose and ear hair trimmer",
+  "amazon": [
+   5.99,
+   14.99,
+   "https://www.amazon.co.uk/Wahl-Rechargeable-Nose-Ear-Trimmer/dp/B01E7CPIJ4"
+  ],
+  "ebay": [
+   2.52,
+   2.52,
+   "https://www.ebay.co.uk/b/bn_7023483771"
+  ]
+ },
+ "face_skincare": {
+  "label": "BB cream, serum or skincare",
+  "amazon": [
+   3.99,
+   9.99,
+   "https://www.amazon.co.uk/vitamin-c-skincare/s?k=vitamin+c+skincare"
+  ]
+ },
+ "hand_cream": {
+  "label": "Hand cream set",
+  "amazon": [
+   5.09,
+   12.99,
+   "https://www.amazon.co.uk/hand-face-cream-gift-set/s?k=hand+and+face+cream+gift+set"
+  ]
+ },
+ "supplements": {
+  "label": "Food supplement",
+  "amazon": [
+   12.95,
+   21.99,
+   "https://www.amazon.co.uk/vitamin-d3-k2/s?k=vitamin+d3+k2"
+  ],
+  "ebay": [
+   10.39,
+   12.99,
+   "https://www.ebay.co.uk/itm/365826343649"
+  ]
+ },
+ "hot_comb": {
+  "label": "Heated straightening comb",
+  "amazon": [
+   12.92,
+   21.99,
+   "https://www.amazon.co.uk/Flintronic-Straightener-Anti-Scald-Straightening-Temperatures/dp/B0DFLNWV1K"
+  ],
+  "ebay": [
+   9.6,
+   10.66,
+   "https://www.ebay.co.uk/shop/hot-comb-for-wigs?_nkw=hot+comb+for+wigs"
+  ]
+ },
+ "lip_makeup": {
+  "label": "Lip colour, brow or palette",
+  "amazon": [
+   1.99,
+   7.42,
+   "https://www.amazon.co.uk/liquid-lip-gloss/s?k=liquid+lip+gloss"
+  ]
+ },
+ "grooming_tools": {
+  "label": "Manicure kit or grooming tool",
+  "amazon": [
+   3.99,
+   13.59,
+   "https://www.amazon.co.uk/Manicure-Stainless-Steel-Pieces-Travel/dp/B0HC6PB5TK"
+  ]
+ },
+ "women_dress_top": {
+  "label": "Women's knitted dress or fitted top",
+  "amazon": [
+   12.74,
+   24.99,
+   "https://www.amazon.co.uk/womens-knitted-jumper-dress/s?k=womens+knitted+jumper+dress"
+  ]
+ }
+}
