@@ -45,3 +45,27 @@
 {%- if request.page_type == 'search' or template.suffix == 'internal' -%}
   <meta name="robots" content="noindex,follow">
 {%- endif -%}
+{%- if request.page_type == 'index' -%}
+  {%- assign org_name = settings.business_name | default: shop.name -%}
+  {%- assign site_url = request.origin | append: routes.root_url -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ org_name | json }},
+      "url": {{ site_url | json }}
+      {%- if settings.logo != blank -%}
+        {%- assign logo_url = settings.logo | image_url: width: 512 | prepend: 'https:' -%}
+        , "logo": {{ logo_url | json }}
+      {%- endif -%}
+      {%- if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_facebook != blank -%}
+        , "sameAs": [
+          {%- assign needs_comma = false -%}
+          {%- if settings.social_instagram != blank -%}{{ settings.social_instagram | json }}{%- assign needs_comma = true -%}{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}{% if needs_comma %},{% endif %}{{ settings.social_tiktok | json }}{%- assign needs_comma = true -%}{%- endif -%}
+          {%- if settings.social_facebook != blank -%}{% if needs_comma %},{% endif %}{{ settings.social_facebook | json }}{%- endif -%}
+        ]
+      {%- endif -%}
+    }
+  </script>
+{%- endif -%}
