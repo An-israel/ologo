@@ -3,7 +3,23 @@
 {%- render 'breadcrumbs' -%}
 <div class="page-width"><div class="collection-hero">
   <h1>{{ collection.title | escape }}</h1>
-  {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
+  {%- comment -%}
+    The description is split at its first sub-heading: the intro shows here, everything from the first
+    <h2>/<h3> down shows below the products, so long SEO and FAQ text never pushes the products down.
+  {%- endcomment -%}
+  {%- liquid
+    assign description = collection.description
+    assign intro = description
+    assign more = ''
+    if description contains '<h3'
+      assign intro = description | split: '<h3' | first
+      assign more = description | remove_first: intro
+    elsif description contains '<h2'
+      assign intro = description | split: '<h2' | first
+      assign more = description | remove_first: intro
+    endif
+  -%}
+  {%- if intro != blank -%}<div class="rte">{{ intro }}</div>{%- endif -%}
 </div></div>
 {%- paginate collection.products by section.settings.per_page -%}
   {%- if collection.all_products_count == 0 -%}
@@ -21,6 +37,33 @@
     {%- render 'results-layout', items: collection.products, results: collection, paginate: paginate, section_id: section.id, total: collection.products_count -%}
   {%- endif -%}
 {%- endpaginate -%}
+
+{%- if more != blank and current_page == 1 -%}
+  <section class="page-width collection-more" aria-labelledby="CollectionMore-{{ section.id }}">
+    <h2 id="CollectionMore-{{ section.id }}">{{ 'collections.about_heading' | t: title: collection.title }}</h2>
+    <div class="rte">{{ more }}</div>
+  </section>
+  {%- comment -%} Sub-headings that end in "?" become FAQ structured data for search and answer engines. {%- endcomment -%}
+  {%- assign faq_count = 0 -%}
+  {%- capture faq_items -%}
+    {%- assign chunks = more | split: '<h' -%}
+    {%- for chunk in chunks -%}
+      {%- assign heading = chunk | split: '</h' | first | split: '>' | last | strip_html | strip -%}
+      {%- assign last_char = heading | slice: -1 -%}
+      {%- if last_char == '?' -%}
+        {%- assign answer = chunk | split: '</h' | last | split: '>' | slice: 1, 100 | join: '>' | strip_html | strip -%}
+        {%- if answer != blank -%}
+          {%- if faq_count > 0 -%},{%- endif -%}
+          { "@type": "Question", "name": {{ heading | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ answer | json }} } }
+          {%- assign faq_count = faq_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if faq_count > 0 -%}
+    <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{ faq_items }}] }</script>
+  {%- endif -%}
+{%- endif -%}
 
 {% schema %}
 {

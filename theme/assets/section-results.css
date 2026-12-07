@@ -26,3 +26,8 @@
 .active-filters__list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
 .active-filters .chip { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
 .results__empty { padding: 32px 0; }
+.collection-more { padding-block: 8px 56px; max-width: 860px; }
+.collection-more h2 { font-size: clamp(1.375rem, 3vw, 1.75rem); margin-bottom: 16px; }
+.collection-more h3 { font-size: 1.0625rem; font-family: var(--font-body); font-weight: 700; margin: 24px 0 6px; letter-spacing: 0; }
+.collection-more .rte { color: #374151; }
+.collection-more .rte p { margin-bottom: 0.75em; }
