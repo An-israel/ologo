@@ -19,6 +19,9 @@ function checkDefinition(where: string, s: Setting) {
     case 'url':
       if (d !== '/collections' && d !== '/collections/all') problems.push(`${where} ${s.id}: a url default may only be "/collections" or "/collections/all" (got "${d}")`);
       break;
+    case 'link_list':
+      if (d !== 'main-menu' && d !== 'footer') problems.push(`${where} ${s.id}: a link_list default may only be "main-menu" or "footer" (got "${d}")`);
+      break;
     case 'richtext':
       if (typeof d !== 'string' || !/^<(p|ul|ol|h[1-6])[\s>]/.test(d.trim())) problems.push(`${where} ${s.id}: richtext default must start with <p>, <ul>, <ol> or a heading`);
       break;

@@ -29,4 +29,4 @@ export async function clearCart(page: Page) {
 export const isDesktop = (page: Page) => (page.viewportSize()?.width ?? 0) >= 990;
 
 /** Templates checked by axe, the placeholder scan and the link check. */
-export const TEMPLATES = ['/', '/collections/women', '/products/womens-cable-knit-jumper', '/cart', '/search?q=knit', '/pages/contact', '/pages/faq', '/pages/delivery', '/pages/returns', '/pages/size-guide', '/pages/about', '/this-page-does-not-exist'];
+export const TEMPLATES = ['/', '/collections/women', '/products/womens-cable-knit-jumper', '/cart', '/search?q=knit', '/pages/contact', '/pages/faq', '/pages/delivery', '/pages/returns', '/pages/size-guide', '/pages/about', '/?view=about', '/?view=faq', '/?view=delivery', '/?view=gift-guide', '/this-page-does-not-exist'];

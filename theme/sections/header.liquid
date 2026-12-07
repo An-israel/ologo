@@ -72,16 +72,16 @@
                 <div class="mega-menu" id="MegaMenu-{{ forloop.index }}" hidden>
                   <div class="mega-menu__inner page-width">
                     <ul class="mega-menu__columns list-unstyled">
-                      <li><a class="mega-menu__all" href="{{ link.url }}">{{ 'header.shop_all' | t: title: link.title }}</a></li>
+                      <li><a class="mega-menu__all" href="{% render 'safe-url', url: link.url %}">{{ 'header.shop_all' | t: title: link.title }}</a></li>
                       {%- for child in link.links -%}
                         {%- if child.type == 'collection_link' and child.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
                         <li>
-                          <a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                          <a href="{% render 'safe-url', url: child.url %}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
                           {%- if child.links.size > 0 -%}
                             <ul class="list-unstyled mega-menu__sub">
                               {%- for grandchild in child.links -%}
                                 {%- if grandchild.type == 'collection_link' and grandchild.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
-                                <li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                                <li><a href="{% render 'safe-url', url: grandchild.url %}">{{ grandchild.title | escape }}</a></li>
                               {%- endfor -%}
                             </ul>
                           {%- endif -%}
@@ -89,7 +89,7 @@
                       {%- endfor -%}
                     </ul>
                     {%- if link.type == 'collection_link' and link.object.image -%}
-                      <a class="mega-menu__feature" href="{{ link.url }}">
+                      <a class="mega-menu__feature" href="{% render 'safe-url', url: link.url %}">
                         <div class="media">{% render 'image', image: link.object.image, sizes: '320px', widths: '320,480,640' %}</div>
                         <span>{{ link.object.title | escape }}</span>
                       </a>
@@ -97,7 +97,7 @@
                   </div>
                 </div>
               {%- else -%}
-                <a class="header__menu-link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                <a class="header__menu-link" href="{% render 'safe-url', url: link.url %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
               {%- endif -%}
             </li>
           {%- endfor -%}
@@ -133,14 +133,14 @@
               {{- link.title | escape }} {% render 'icon', name: 'chevron-down' -%}
             </button>
             <ul class="list-unstyled mobile-menu__sub" id="MobileSub-{{ forloop.index }}" hidden>
-              <li><a class="mobile-menu__link" href="{{ link.url }}">{{ 'header.shop_all' | t: title: link.title }}</a></li>
+              <li><a class="mobile-menu__link" href="{% render 'safe-url', url: link.url %}">{{ 'header.shop_all' | t: title: link.title }}</a></li>
               {%- for child in link.links -%}
                 {%- if child.type == 'collection_link' and child.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
-                <li><a class="mobile-menu__link" href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                <li><a class="mobile-menu__link" href="{% render 'safe-url', url: child.url %}">{{ child.title | escape }}</a></li>
               {%- endfor -%}
             </ul>
           {%- else -%}
-            <a class="mobile-menu__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+            <a class="mobile-menu__link" href="{% render 'safe-url', url: link.url %}">{{ link.title | escape }}</a>
           {%- endif -%}
         </li>
       {%- endfor -%}

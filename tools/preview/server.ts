@@ -450,7 +450,7 @@ async function renderPage(url: URL, pc: PageContext, data: Data, sectionOnly?: s
         faq_item: { values: FAQ.map((f) => ({ question: { value: f.question }, answer: { value: JSON.stringify({ type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', value: f.answer }] }] }) }, topic: { value: f.topic } })) },
       },
     },
-    routes: { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', search_url: '/search', predictive_search_url: '/search/suggest', product_recommendations_url: '/recommendations/products', account_url: '/account' },
+    routes: { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', search_url: '/search', predictive_search_url: '/search/suggest', product_recommendations_url: '/recommendations/products', account_url: '/account', all_products_collection_url: '/collections/all' },
     request: { page_type: pc.pageType, path: url.pathname, origin: ORIGIN, locale: { iso_code: 'en' } },
     template: { name: pc.template, suffix: pc.suffix ?? null },
     canonical_url: ORIGIN + url.pathname,
@@ -461,6 +461,11 @@ async function renderPage(url: URL, pc: PageContext, data: Data, sectionOnly?: s
     content_for_header: '',
   };
 
+  if (pc.template === 'index' && pc.suffix) {
+    // Built-in pages (/?view=<handle>) behave like the live store today: no pages or FAQ/size entries in admin except Contact.
+    scope.pages = { contact: data.pages.contact };
+    scope.shop.metaobjects = { ...scope.shop.metaobjects, faq_item: { values: [] }, size_chart: { values: [] }, shop_info: {} };
+  }
   const sectionsHtml: Record<string, string> = {};
   for (const key of tpl.order) {
     const id = `template--${pc.template}__${key}`;
@@ -478,6 +483,9 @@ async function renderPage(url: URL, pc: PageContext, data: Data, sectionOnly?: s
 
 function route(url: URL, data: Data): PageContext {
   const parts = url.pathname.split('/').filter(Boolean);
+  if (parts.length === 0 && url.searchParams.get('view') && fs.existsSync(path.join(ROOT, 'templates', `index.${url.searchParams.get('view')}.json`))) {
+    return { template: 'index', suffix: url.searchParams.get('view')!, pageType: 'index', scope: {}, title: 'Ornis' };
+  }
   if (parts.length === 0) return { template: 'index', pageType: 'index', scope: {}, title: 'Ornis | Affordable fashion and gifts, delivered across the UK', description: 'Affordable fashion for women, men and kids, plus beauty and gifts. Free UK delivery on orders over £50 and 14-day returns.' };
   if (parts[0] === 'collections' && parts[1]) {
     const col = data.collections[parts[1]];

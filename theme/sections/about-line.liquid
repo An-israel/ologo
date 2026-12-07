@@ -3,7 +3,7 @@
     {%- render 'feather-illustration' -%}
     <h2 class="h3">{{ section.settings.heading | escape }}</h2>
     <p class="about-line__text">{{ section.settings.text | escape }}</p>
-    {%- if section.settings.link != blank -%}<a class="view-all" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }} {% render 'icon', name: 'chevron-right', class: 'icon--small' %}</a>{%- endif -%}
+    {%- if section.settings.link != blank -%}<a class="view-all" href="{% render 'safe-url', url: section.settings.link %}">{{ section.settings.link_label | escape }} {% render 'icon', name: 'chevron-right', class: 'icon--small' %}</a>{%- endif -%}
   </div>
 </div>
 <style>

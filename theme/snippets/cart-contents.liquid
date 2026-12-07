@@ -11,7 +11,7 @@
       <ul class="cart-empty__links">
         {%- for link in empty_menu.links limit: 5 -%}
           {%- if link.type == 'collection_link' and link.object.products_count == 0 -%}{%- continue -%}{%- endif -%}
-          <li><a class="button button--secondary" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          <li><a class="button button--secondary" href="{% render 'safe-url', url: link.url %}">{{ link.title | escape }}</a></li>
         {%- endfor -%}
       </ul>
     </div>
@@ -77,7 +77,7 @@
       <p class="small muted">{%- if cart.taxes_included -%}{{ 'cart.taxes_shipping' | t }}{%- else -%}{{ 'cart.taxes_shipping_no_vat' | t }}{%- endif -%}</p>
       {%- if context == 'page' -%}
         <delivery-estimate class="note" hidden><span data-estimate-text></span></delivery-estimate>
-        <p class="small">{{ 'cart.returns_line_plain' | t: days: settings.returns_window_days }} <a href="/pages/returns">{{ 'delivery.read_returns' | t }}</a></p>
+        <p class="small">{{ 'cart.returns_line_plain' | t: days: settings.returns_window_days }} <a href="{% render 'page-url', handle: 'returns' %}">{{ 'delivery.read_returns' | t }}</a></p>
         {%- render 'christmas-cutoffs' -%}
       {%- endif -%}
       <form action="{{ routes.cart_url }}" method="post" id="CartForm-{{ section_id }}">

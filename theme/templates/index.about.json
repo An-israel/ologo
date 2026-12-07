@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "categories": {
+      "type": "category-tiles",
+      "blocks": {
+        "women": {
+          "type": "tile",
+          "settings": {
+            "collection": "womens-fashion",
+            "title": "Women"
+          }
+        },
+        "men": {
+          "type": "tile",
+          "settings": {
+            "collection": "personal-care",
+            "title": "Men"
+          }
+        },
+        "kids": {
+          "type": "tile",
+          "settings": {
+            "collection": "health-care",
+            "title": "Kids"
+          }
+        },
+        "beauty": {
+          "type": "tile",
+          "settings": {
+            "collection": "beauty-example-products",
+            "title": "Beauty"
+          }
+        },
+        "gifts": {
+          "type": "tile",
+          "settings": {
+            "collection": "christmas-accessories",
+            "title": "Gifts"
+          }
+        }
+      },
+      "block_order": [
+        "women",
+        "men",
+        "kids",
+        "beauty",
+        "gifts"
+      ],
+      "settings": {
+        "heading": "Shop the collections"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "categories"
+  ]
+}

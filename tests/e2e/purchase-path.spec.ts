@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => { await unlock(page); await clearCart(page);
 
 test('home > category > filter by size > product > colour and size > add to bag > drawer > checkout', async ({ page }) => {
   await page.goto(url('/'));
-  await page.getByRole('link', { name: 'Women', exact: true }).first().click();
+  await page.locator('footer').getByRole('link', { name: "Women's clothing" }).click();
   await expect(page).toHaveURL(/\/collections\/women/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 

@@ -5,11 +5,11 @@
       "settings": {
         "eyebrow": "Gift guide",
         "heading": "Presents for everyone,",
-        "heading_highlight": "most under £25",
+        "heading_highlight": "from £10",
         "button_style": "primary",
         "text": "Thoughtful gifts for her, for him and for the kids, delivered across the UK.",
-        "button_label": "Shop all gifts",
-        "button_link": "shopify://collections/gifts",
+        "button_label": "Shop Christmas accessories",
+        "button_link": "shopify://collections/christmas-accessories",
         "background": "peach",
         "button2_label": "",
         "button2_link": "",
@@ -19,67 +19,58 @@
     "finder": {
       "type": "gift-finder",
       "blocks": {
-        "under-15": {
+        "christmas": {
           "type": "link",
           "settings": {
-            "collection": "gifts-under-15",
-            "label": "Gifts under £15"
-          }
-        },
-        "under-25": {
-          "type": "link",
-          "settings": {
-            "collection": "gifts-under-25",
-            "label": "Gifts under £25"
+            "collection": "christmas-accessories",
+            "label": "Christmas accessories"
           }
         },
         "her": {
           "type": "link",
           "settings": {
-            "collection": "gifts-for-her",
+            "collection": "womens-fashion",
             "label": "For her"
           }
         },
         "him": {
           "type": "link",
           "settings": {
-            "collection": "gifts-for-him",
+            "collection": "personal-care",
             "label": "For him"
           }
         },
         "kids": {
           "type": "link",
           "settings": {
-            "collection": "gifts-for-kids",
+            "collection": "health-care",
             "label": "For kids"
+          }
+        },
+        "beauty": {
+          "type": "link",
+          "settings": {
+            "collection": "beauty-example-products",
+            "label": "Beauty gifts"
           }
         }
       },
       "block_order": [
-        "under-15",
-        "under-25",
+        "christmas",
         "her",
         "him",
-        "kids"
+        "kids",
+        "beauty"
       ],
       "settings": {
         "heading": "Shop gifts by budget and person"
       }
     },
-    "under-15": {
+    "christmas": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Gifts under £15",
-        "collection": "gifts-under-15",
-        "limit": 4,
-        "quick_add": true
-      }
-    },
-    "under-25": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "Gifts under £25",
-        "collection": "gifts-under-25",
+        "heading": "Christmas accessories",
+        "collection": "christmas-accessories",
         "limit": 4,
         "quick_add": true
       }
@@ -88,7 +79,7 @@
       "type": "featured-collection",
       "settings": {
         "heading": "For her",
-        "collection": "gifts-for-her",
+        "collection": "womens-fashion",
         "limit": 4,
         "quick_add": true
       }
@@ -97,7 +88,7 @@
       "type": "featured-collection",
       "settings": {
         "heading": "For him",
-        "collection": "gifts-for-him",
+        "collection": "personal-care",
         "limit": 4,
         "quick_add": true
       }
@@ -106,7 +97,7 @@
       "type": "featured-collection",
       "settings": {
         "heading": "For kids",
-        "collection": "gifts-for-kids",
+        "collection": "health-care",
         "limit": 4,
         "quick_add": true
       }
@@ -115,8 +106,7 @@
   "order": [
     "hero",
     "finder",
-    "under-15",
-    "under-25",
+    "christmas",
     "her",
     "him",
     "kids"

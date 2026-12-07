@@ -34,7 +34,7 @@
         <h2>{{ section.settings.heading | escape }}</h2>
         {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
         {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-          <a class="button button--primary" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+          <a class="button button--primary" href="{% render 'safe-url', url: section.settings.button_link %}">{{ section.settings.button_label | escape }}</a>
         {%- endif -%}
       </div>
     </div>

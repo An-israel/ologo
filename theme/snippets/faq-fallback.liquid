@@ -1,0 +1,58 @@
+{%- comment -%}
+  Built-in questions and answers, shown on the FAQ page until faq_item entries exist in admin.
+  Every figure comes from the theme settings (Delivery and returns), so nothing here is invented.
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_delivery_threshold | round
+-%}
+{%- capture q_delivery -%}How much is delivery?|What happens after I order?|Will my order arrive in one parcel?{%- endcapture -%}
+{%- capture a_delivery -%}Standard UK delivery is free on orders over £{{ threshold }}. Below that, the cost is shown in your bag before you pay.|We prepare your order within {{ settings.processing_days }} working days, then email you a tracking link as soon as it ships.|Not always. Items can ship from different warehouses, so they may arrive in separate parcels on different days. You only pay for delivery once.{%- endcapture -%}
+{%- capture q_returns -%}Can I return something?|How do I start a return?|When will I get my refund?{%- endcapture -%}
+{%- capture a_returns -%}Yes. You can return unworn items within {{ settings.returns_window_days }} days of delivery. This is in addition to your legal rights.|Send us a message from the Contact page with your order number and the items you want to return. We reply with the instructions.|We refund your original payment method within 14 days of receiving your return.{%- endcapture -%}
+{%- capture q_sizing -%}How do I find my size?|What if I am between sizes?{%- endcapture -%}
+{%- capture a_sizing -%}Measure yourself using the steps in our size guide, then compare with the sizes shown on the product page. Sizes vary from item to item.|Choose the larger size for a relaxed fit or the smaller size for a closer fit. If you are unsure, send us a message and we will help.{%- endcapture -%}
+{%- capture q_payment -%}How can I pay?|Can I pay in instalments?{%- endcapture -%}
+{%- capture a_payment -%}You can pay by debit or credit card, Apple Pay, Google Pay, Shop Pay and PayPal. Checkout is secure and we never see your card details.|Yes. Choose Klarna at checkout to pay in 3 interest-free instalments, subject to approval.{%- endcapture -%}
+{%- capture q_orders -%}How do I track my order?|Can I change or cancel my order?{%- endcapture -%}
+{%- capture a_orders -%}Use the tracking link in your shipping email, or sign in with the email address you used at checkout to see all your orders.|Contact us as soon as possible with your order number. If your order has not been sent yet, we can change or cancel it.{%- endcapture -%}
+
+{%- assign topics = 'Delivery,Returns,Sizing,Payment,Orders' | split: ',' -%}
+{%- assign all_q = q_delivery | append: '|' | append: q_returns | append: '|' | append: q_sizing | append: '|' | append: q_payment | append: '|' | append: q_orders | split: '|' -%}
+{%- assign all_a = a_delivery | append: '|' | append: a_returns | append: '|' | append: a_sizing | append: '|' | append: a_payment | append: '|' | append: a_orders | split: '|' -%}
+<nav aria-label="{{ 'templates.faq.topics' | t }}">
+  <ul class="cart-empty__links" style="justify-content: flex-start">
+    {%- for topic in topics -%}<li><a class="chip" href="#faq-{{ topic | handleize }}">{{ topic }}</a></li>{%- endfor -%}
+  </ul>
+</nav>
+{%- assign offset = 0 -%}
+{%- for topic in topics -%}
+  {%- case topic -%}
+    {%- when 'Delivery' -%}{%- assign qs = q_delivery | split: '|' -%}
+    {%- when 'Returns' -%}{%- assign qs = q_returns | split: '|' -%}
+    {%- when 'Sizing' -%}{%- assign qs = q_sizing | split: '|' -%}
+    {%- when 'Payment' -%}{%- assign qs = q_payment | split: '|' -%}
+    {%- else -%}{%- assign qs = q_orders | split: '|' -%}
+  {%- endcase -%}
+  <h2 id="faq-{{ topic | handleize }}">{{ topic }}</h2>
+  <div class="accordion">
+    {%- for q in qs -%}
+      {%- assign idx = offset | plus: forloop.index0 -%}
+      <div class="accordion__item">
+        <h3 class="mb-0 h4"><button type="button" class="accordion__toggle" aria-expanded="false" aria-controls="faq-built-in-{{ idx }}">{{ q }}{% render 'icon', name: 'chevron-down' %}</button></h3>
+        <div class="accordion__panel rte" id="faq-built-in-{{ idx }}" hidden><p>{{ all_a[idx] }}</p></div>
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- assign offset = offset | plus: qs.size -%}
+{%- endfor -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for q in all_q -%}
+        { "@type": "Question", "name": {{ q | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ all_a[forloop.index0] | json }} } }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>

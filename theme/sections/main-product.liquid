@@ -217,7 +217,7 @@
     {%- else -%}
       <p>{{ 'products.no_size_chart' | t }}</p>
     {%- endif -%}
-    <p><a href="/pages/size-guide">{{ 'products.view_size_guide_page' | t }}</a></p>
+    <p><a href="{% render 'page-url', handle: 'size-guide' %}">{{ 'products.view_size_guide_page' | t }}</a></p>
   </div>
 </dialog>
 
