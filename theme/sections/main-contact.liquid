@@ -1,54 +1,179 @@
-{%- render 'breadcrumbs' -%}
-<div class="section section--tight">
-  <div class="page-width page-width--narrow">
-    <h1>{{ page.title | escape }}</h1>
-    {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+{%- comment -%}
+  Contact page: green welcome band, quick-help cards, the form in a card and the ways to reach us beside it,
+  then quick answers built from the store's own delivery and returns settings (nothing invented).
+  Help links go to the store page when it exists, otherwise to the matching Shopify policy.
+{%- endcomment -%}
+{%- assign info = shop.metaobjects.shop_info.main -%}
+{%- assign reply = info.response_time.value | default: settings.response_time -%}
+{%- assign threshold = info.free_delivery_threshold.value | default: settings.free_delivery_threshold | round -%}
+{%- assign processing = info.processing_days.value | default: settings.processing_days -%}
+{%- assign returns_days = info.returns_window_days.value | default: settings.returns_window_days -%}
+{%- assign dmin = info.delivery_min_days.value | default: settings.delivery_min_days -%}
+{%- assign dmax = info.delivery_max_days.value | default: settings.delivery_max_days -%}
 
-    <div class="contact-details note stack">
-      {%- if settings.business_email != blank -%}
-        <p class="mb-0"><strong>{{ 'contact.email_us' | t }}:</strong> <a href="mailto:{{ settings.business_email | escape }}">{{ settings.business_email | escape }}</a></p>
+{%- assign delivery_url = shop.shipping_policy.url -%}
+{%- if pages['delivery'].url != blank -%}{%- assign delivery_url = pages['delivery'].url -%}{%- endif -%}
+{%- assign returns_url = shop.refund_policy.url -%}
+{%- if pages['returns'].url != blank -%}{%- assign returns_url = pages['returns'].url -%}{%- endif -%}
+{%- assign track_url = routes.account_url -%}
+{%- if pages['track-order'].url != blank -%}{%- assign track_url = pages['track-order'].url -%}{%- endif -%}
+{%- assign faq_url = pages['faq'].url -%}
+{%- assign size_url = pages['size-guide'].url -%}
+
+<div class="contact-hero">
+  {%- render 'breadcrumbs' -%}
+  <div class="page-width">
+    <div class="contact-hero__inner">
+      <p class="contact-hero__eyebrow">{{ 'contact.eyebrow' | t }}</p>
+      <h1 class="contact-hero__title">{{ page.title | escape }}</h1>
+      {%- if page.content != blank -%}
+        <div class="contact-hero__lead rte">{{ page.content }}</div>
+      {%- else -%}
+        <p class="contact-hero__lead">{{ 'contact.lead' | t }}</p>
       {%- endif -%}
-      {%- assign reply = shop.metaobjects.shop_info.main.response_time.value | default: settings.response_time -%}
-      {%- if reply != blank -%}<p class="mb-0">{{ 'contact.reply_time' | t: time: reply }}</p>{%- endif -%}
-      {%- if settings.business_phone != blank -%}<p class="mb-0"><strong>{{ 'contact.phone' | t }}:</strong> <a href="tel:{{ settings.business_phone | remove: ' ' }}">{{ settings.business_phone | escape }}</a></p>{%- endif -%}
-      {%- if settings.business_address != blank -%}
-        <p class="mb-0"><strong>{{ 'contact.address' | t }}:</strong></p>
-        <address>{{ settings.legal_name | default: settings.business_name | escape }}<br>{{ settings.business_address | escape | newline_to_br }}</address>
-      {%- endif -%}
-      <p class="mb-0"><a href="/pages/faq">{{ 'contact.faq_link' | t }}</a></p>
+      <ul class="contact-hero__chips" role="list">
+        {%- if reply != blank -%}<li>{% render 'icon', name: 'check' %}{{ 'contact.reply_time' | t: time: reply }}</li>{%- endif -%}
+        <li>{% render 'icon', name: 'feather' %}{{ 'contact.real_people' | t }}</li>
+        <li>{% render 'icon', name: 'secure' %}{{ 'contact.private' | t }}</li>
+      </ul>
     </div>
+  </div>
+</div>
 
+<div class="page-width contact-help">
+  <h2 class="visually-hidden">{{ 'contact.help_heading' | t }}</h2>
+  <ul class="contact-help__grid" role="list">
+    {%- if track_url != blank -%}
+      <li><a class="contact-help__card" href="{{ track_url }}">
+        <span class="contact-help__icon" style="--tint: var(--color-mint)">{% render 'icon', name: 'delivery' %}</span>
+        <span><strong>{{ 'contact.card_track' | t }}</strong><span class="contact-help__text">{{ 'contact.card_track_text' | t }}</span></span>
+      </a></li>
+    {%- endif -%}
+    {%- if delivery_url != blank -%}
+      <li><a class="contact-help__card" href="{{ delivery_url }}">
+        <span class="contact-help__icon" style="--tint: var(--color-peach)">{% render 'icon', name: 'info' %}</span>
+        <span><strong>{{ 'contact.card_delivery' | t }}</strong><span class="contact-help__text">{{ 'contact.card_delivery_text' | t }}</span></span>
+      </a></li>
+    {%- endif -%}
+    {%- if returns_url != blank -%}
+      <li><a class="contact-help__card" href="{{ returns_url }}">
+        <span class="contact-help__icon" style="--tint: var(--color-lilac)">{% render 'icon', name: 'returns' %}</span>
+        <span><strong>{{ 'contact.card_returns' | t }}</strong><span class="contact-help__text">{{ 'contact.card_returns_text' | t: days: returns_days }}</span></span>
+      </a></li>
+    {%- endif -%}
+    {%- if size_url != blank -%}
+      <li><a class="contact-help__card" href="{{ size_url }}">
+        <span class="contact-help__icon" style="--tint: var(--color-butter)">{% render 'icon', name: 'ruler' %}</span>
+        <span><strong>{{ 'contact.card_size' | t }}</strong><span class="contact-help__text">{{ 'contact.card_size_text' | t }}</span></span>
+      </a></li>
+    {%- endif -%}
+  </ul>
+</div>
+
+<div class="page-width contact-main">
+  <div class="contact-form-card">
+    <h2 class="h3">{{ 'contact.form_heading' | t }}</h2>
+    <p class="muted">{{ 'contact.form_intro' | t }}</p>
     {%- form 'contact', id: 'ContactForm', class: 'contact-form' -%}
       {%- if form.posted_successfully? -%}
-        <p class="form-message form-message--success" role="status" tabindex="-1" data-form-error>{{ 'contact.success' | t }}</p>
+        <div class="contact-success" role="status" tabindex="-1" data-form-error>
+          <span class="contact-success__icon">{% render 'icon', name: 'check' %}</span>
+          <div><p class="mb-0"><strong>{{ 'contact.success_heading' | t }}</strong></p><p class="mb-0">{{ 'contact.success' | t }}</p></div>
+        </div>
       {%- elsif form.errors -%}
         <div class="form-message form-message--error" role="alert" tabindex="-1" data-form-error>
           <p class="mb-0"><strong>{{ 'contact.error_heading' | t }}</strong></p>
           <ul class="mb-0">{%- for field in form.errors -%}<li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>{%- endfor -%}</ul>
         </div>
       {%- endif -%}
-      <div class="field">
-        <label for="ContactName">{{ 'contact.name' | t }} <span class="required-mark" aria-hidden="true">*</span></label>
-        <input id="ContactName" type="text" name="contact[name]" autocomplete="name" required aria-required="true" value="{{ form.name }}"{% if form.errors contains 'name' %} aria-invalid="true"{% endif %}>
-      </div>
-      <div class="field">
-        <label for="ContactEmail">{{ 'contact.email' | t }} <span class="required-mark" aria-hidden="true">*</span></label>
-        <input id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required aria-required="true" spellcheck="false" value="{{ form.email }}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
+
+      <fieldset class="contact-topics">
+        <legend>{{ 'contact.topic' | t }}</legend>
+        {%- assign topics = 'contact.topic_order,contact.topic_delivery,contact.topic_return,contact.topic_product,contact.topic_other' | split: ',' -%}
+        {%- for key in topics -%}
+          {%- assign label = key | t -%}
+          <label class="contact-topic">
+            <input type="radio" name="contact[topic]" value="{{ label | escape }}"{% if form.topic == label or forloop.first and form.topic == blank %} checked{% endif %}>
+            <span>{{ label }}</span>
+          </label>
+        {%- endfor -%}
+      </fieldset>
+
+      <div class="contact-form__row">
+        <div class="field">
+          <label for="ContactName">{{ 'contact.name' | t }} <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="ContactName" type="text" name="contact[name]" autocomplete="name" required aria-required="true" value="{{ form.name }}"{% if form.errors contains 'name' %} aria-invalid="true"{% endif %}>
+        </div>
+        <div class="field">
+          <label for="ContactEmail">{{ 'contact.email' | t }} <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required aria-required="true" spellcheck="false" value="{{ form.email }}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
+        </div>
       </div>
       <div class="field">
         <label for="ContactOrder">{{ 'contact.order_number' | t }}</label>
-        <input id="ContactOrder" type="text" name="contact[order_number]" autocomplete="off" value="{{ form.order_number }}">
+        <input id="ContactOrder" type="text" name="contact[order_number]" autocomplete="off" placeholder="ORN-1001" value="{{ form.order_number }}">
       </div>
       <div class="field">
         <label for="ContactMessage">{{ 'contact.message' | t }} <span class="required-mark" aria-hidden="true">*</span></label>
         <textarea id="ContactMessage" name="contact[body]" required aria-required="true"{% if form.errors contains 'body' %} aria-invalid="true"{% endif %}>{{ form.body }}</textarea>
       </div>
-      <p class="small muted">* {{ 'accessibility.required' | t }}</p>
-      <button type="submit" class="button button--primary">{{ 'contact.send' | t }}</button>
+      <div class="contact-form__foot">
+        <button type="submit" class="button button--primary">{{ 'contact.send' | t }}</button>
+        <p class="small muted mb-0">* {{ 'accessibility.required' | t }}</p>
+      </div>
     {%- endform -%}
   </div>
+
+  <aside class="contact-aside" aria-labelledby="ContactAsideHeading">
+    <div class="contact-aside__card">
+      <h2 class="h4" id="ContactAsideHeading">{{ 'contact.other_ways' | t }}</h2>
+      <ul class="contact-aside__list" role="list">
+        {%- if settings.business_email != blank -%}
+          <li><span class="contact-aside__label">{{ 'contact.email_us' | t }}</span><a href="mailto:{{ settings.business_email | escape }}">{{ settings.business_email | escape }}</a></li>
+        {%- endif -%}
+        {%- if settings.business_phone != blank -%}
+          <li><span class="contact-aside__label">{{ 'contact.phone' | t }}</span><a href="tel:{{ settings.business_phone | remove: ' ' }}">{{ settings.business_phone | escape }}</a></li>
+        {%- endif -%}
+        {%- if settings.business_address != blank -%}
+          <li><span class="contact-aside__label">{{ 'contact.address' | t }}</span><address>{{ settings.legal_name | default: settings.business_name | escape }}<br>{{ settings.business_address | escape | newline_to_br }}</address></li>
+        {%- endif -%}
+        <li><span class="contact-aside__label">{{ 'contact.form_label' | t }}</span>{{ 'contact.form_always' | t }}</li>
+      </ul>
+    </div>
+    <div class="contact-aside__card contact-aside__card--tint">
+      <h2 class="h4">{{ 'contact.tips_heading' | t }}</h2>
+      <ul class="contact-tips" role="list">
+        <li>{% render 'icon', name: 'check' %}{{ 'contact.tip_order' | t }}</li>
+        <li>{% render 'icon', name: 'check' %}{{ 'contact.tip_photo' | t }}</li>
+        <li>{% render 'icon', name: 'check' %}{{ 'contact.tip_spam' | t }}</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<div class="page-width contact-faq">
+  <h2>{{ 'contact.quick_answers' | t }}</h2>
+  <div class="accordion">
+    {%- capture a1 -%}
+      {{- 'contact.qa_when_answer' | t: days: processing -}}
+      {%- if dmin != blank and dmax != blank %} {{ 'contact.qa_when_range' | t: min: dmin, max: dmax }}{% endif -%}
+    {%- endcapture -%}
+    {%- capture a2 -%}{{ 'contact.qa_free_answer' | t: amount: threshold }}{%- endcapture -%}
+    {%- capture a3 -%}{{ 'contact.qa_return_answer' | t: days: returns_days }}{%- endcapture -%}
+    {%- capture a4 -%}{{ 'contact.qa_track_answer' | t }}{%- endcapture -%}
+    {%- assign questions = 'contact.qa_when,contact.qa_free,contact.qa_return,contact.qa_track' | split: ',' -%}
+    {%- for q in questions -%}
+      <div class="accordion__item">
+        <h3 class="mb-0 h4"><button type="button" class="accordion__toggle" aria-expanded="false" aria-controls="ContactFaq-{{ forloop.index }}">{{ q | t }}{% render 'icon', name: 'chevron-down' %}</button></h3>
+        <div class="accordion__panel rte" id="ContactFaq-{{ forloop.index }}" hidden>
+          <p>{%- case forloop.index -%}{%- when 1 -%}{{ a1 }}{%- when 2 -%}{{ a2 }}{%- when 3 -%}{{ a3 }}{%- else -%}{{ a4 }}{%- endcase -%}</p>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if faq_url != blank -%}<p class="contact-faq__more"><a href="{{ faq_url }}">{{ 'contact.faq_link' | t }}</a></p>{%- endif -%}
 </div>
 
 {% schema %}
-{ "name": "Contact form", "settings": [] }
+{ "name": "Contact page", "class": "contact-section", "settings": [] }
 {% endschema %}

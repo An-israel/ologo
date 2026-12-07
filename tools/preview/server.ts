@@ -442,7 +442,7 @@ async function renderPage(url: URL, pc: PageContext, data: Data, sectionOnly?: s
     shop: {
       name: 'Ornis', url: ORIGIN, description: 'Affordable fashion, beauty and gifts, delivered across the UK.', money_format: '£{{amount}}', customer_accounts_enabled: true,
       enabled_payment_types: ['visa', 'master', 'american_express', 'maestro', 'paypal', 'apple_pay', 'google_pay', 'shopify_pay', 'klarna'],
-      privacy_policy: { url: '/policies/privacy-policy', title: 'Privacy policy' }, password_message: '',
+      privacy_policy: { url: '/policies/privacy-policy', title: 'Privacy policy' }, shipping_policy: { url: '/policies/shipping-policy', title: 'Shipping policy' }, refund_policy: { url: '/policies/refund-policy', title: 'Refund policy' }, password_message: '',
       metafields: { judgeme: {} },
       metaobjects: {
         shop_info: { main: { processing_days: { value: 3 }, delivery_min_days: { value: 3 }, delivery_max_days: { value: 7 }, free_delivery_threshold: { value: 50 }, returns_window_days: { value: 14 }, response_time: { value: null } } },
@@ -455,7 +455,7 @@ async function renderPage(url: URL, pc: PageContext, data: Data, sectionOnly?: s
     template: { name: pc.template, suffix: pc.suffix ?? null },
     canonical_url: ORIGIN + url.pathname,
     page_title: pc.title, page_description: pc.description ?? null,
-    linklists: data.linklists, collections: data.collections, cart: cartObject(data),
+    linklists: data.linklists, pages: data.pages, collections: data.collections, cart: cartObject(data),
     current_page: Number(url.searchParams.get('page') ?? 1),
     additional_checkout_buttons: true, content_for_additional_checkout_buttons: '<button type="button" class="button button--secondary button--full" disabled>Shop Pay (preview)</button>',
     content_for_header: '',
