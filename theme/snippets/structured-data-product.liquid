@@ -15,7 +15,8 @@
       {%- endfor -%}
     ],
     {%- endif -%}
-    "description": {{ product.description | strip_html | strip_newlines | truncate: 5000 | json }},
+    {%- capture seo_description -%}{% render 'product-seo', handle: product.handle, part: 'description' %}{%- endcapture -%}
+    "description": {{ seo_description | default: product.description | strip_html | strip_newlines | truncate: 5000 | json }},
     "sku": {{ product.selected_or_first_available_variant.sku | json }},
     "brand": { "@type": "Brand", "name": "Ornis" },
     {%- if reviews_count >= min_reviews -%}

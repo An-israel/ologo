@@ -163,6 +163,16 @@
       <span><span class="visually-hidden">{{ 'delivery.estimate_label' | t }}: </span><span data-estimate-text></span></span>
     </delivery-estimate>
 
+    {%- if settings.show_multibuy and settings.multibuy_tiers != blank -%}
+      <div class="multibuy">
+        <p class="multibuy__heading">{%- render 'icon', name: 'gift', class: 'icon--small' -%}{{ settings.multibuy_heading | escape }}</p>
+        <ul class="multibuy__tiers">
+          {%- assign tiers = settings.multibuy_tiers | newline_to_br | split: '<br />' -%}
+          {%- for tier in tiers -%}{%- assign t = tier | strip -%}{%- if t != blank -%}<li>{{ t | escape }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
     <ul class="trust-list product__trust">
       {%- if threshold_pence > 0 -%}<li>{% render 'icon', name: 'delivery', class: 'icon--small' %}{%- assign threshold_money = threshold_pence | money_without_trailing_zeros -%}<span>{{ 'products.free_delivery_over' | t: amount: threshold_money }}</span></li>{%- endif -%}
       {%- if returns_days != blank -%}<li>{% render 'icon', name: 'returns', class: 'icon--small' %}<span>{{ 'products.returns_window' | t: days: returns_days }}</span></li>{%- endif -%}
@@ -172,8 +182,36 @@
     <div class="accordion product__accordion">
       <div class="accordion__item">
         <h2 class="mb-0 h4"><button type="button" class="accordion__toggle" aria-expanded="true" aria-controls="Desc-{{ section.id }}">{{ 'products.description' | t }}{% render 'icon', name: 'chevron-down' %}</button></h2>
-        <div class="accordion__panel rte" id="Desc-{{ section.id }}">{{ product.description }}</div>
+        {%- capture seo_description -%}{% render 'product-seo', handle: product.handle, part: 'description' %}{%- endcapture -%}
+        <div class="accordion__panel rte" id="Desc-{{ section.id }}">{% if seo_description != blank %}{{ seo_description }}{% else %}{{ product.description }}{% endif %}</div>
       </div>
+      {%- capture seo_faq -%}{% render 'product-seo', handle: product.handle, part: 'faq' %}{%- endcapture -%}
+      {%- assign seo_faq = seo_faq | strip -%}
+      {%- if seo_faq != blank -%}
+        {%- assign faq_pairs = seo_faq | split: ';;' -%}
+        <div class="accordion__item">
+          <h2 class="mb-0 h4"><button type="button" class="accordion__toggle" aria-expanded="false" aria-controls="Faq-{{ section.id }}">{{ 'products.questions' | t }}{% render 'icon', name: 'chevron-down' %}</button></h2>
+          <div class="accordion__panel rte" id="Faq-{{ section.id }}" hidden>
+            {%- for pair in faq_pairs -%}
+              {%- assign qa = pair | split: '::' -%}
+              <h3 class="h4">{{ qa[0] }}</h3>
+              <p>{{ qa[1] }}</p>
+            {%- endfor -%}
+          </div>
+        </div>
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {%- for pair in faq_pairs -%}
+                {%- assign qa = pair | split: '::' -%}
+                { "@type": "Question", "name": {{ qa[0] | strip_html | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ qa[1] | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        </script>
+      {%- endif -%}
       {%- if fabric != blank or care != blank -%}
         <div class="accordion__item">
           <h2 class="mb-0 h4"><button type="button" class="accordion__toggle" aria-expanded="false" aria-controls="Fabric-{{ section.id }}">{{ 'products.fabric_and_care' | t }}{% render 'icon', name: 'chevron-down' %}</button></h2>
@@ -217,7 +255,7 @@
     {%- else -%}
       <p>{{ 'products.no_size_chart' | t }}</p>
     {%- endif -%}
-    <p><a href="/pages/size-guide">{{ 'products.view_size_guide_page' | t }}</a></p>
+    <p><a href="{% render 'page-url', handle: 'size-guide' %}">{{ 'products.view_size_guide_page' | t }}</a></p>
   </div>
 </dialog>
 
