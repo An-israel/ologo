@@ -183,7 +183,8 @@
     "empty": "No products match these filters.",
     "empty_collection": "This collection is being restocked. Have a look at these instead.",
     "selected": "{{ count }} selected",
-    "products_heading": "Products"
+    "products_heading": "Products",
+    "about_heading": "About {{ title }}"
   },
   "newsletter": {
     "label": "Email address",
