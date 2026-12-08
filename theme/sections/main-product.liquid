@@ -163,6 +163,18 @@
       <span><span class="visually-hidden">{{ 'delivery.estimate_label' | t }}: </span><span data-estimate-text></span></span>
     </delivery-estimate>
 
+    {%- unless section.settings.show_multibuy -%}<!-- multi-buy: off -->{%- endunless -%}
+    {%- if section.settings.show_multibuy -%}
+      <div class="multibuy">
+        <p class="multibuy__heading">{%- render 'icon', name: 'gift', class: 'icon--small' -%}{{ section.settings.multibuy_heading | escape }}</p>
+        <ul class="multibuy__tiers">
+          {%- if section.settings.multibuy_tier_1 != blank -%}<li>{{ section.settings.multibuy_tier_1 | escape }}</li>{%- endif -%}
+          {%- if section.settings.multibuy_tier_2 != blank -%}<li>{{ section.settings.multibuy_tier_2 | escape }}</li>{%- endif -%}
+          {%- if section.settings.multibuy_tier_3 != blank -%}<li>{{ section.settings.multibuy_tier_3 | escape }}</li>{%- endif -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
     <ul class="trust-list product__trust">
       {%- if threshold_pence > 0 -%}<li>{% render 'icon', name: 'delivery', class: 'icon--small' %}{%- assign threshold_money = threshold_pence | money_without_trailing_zeros -%}<span>{{ 'products.free_delivery_over' | t: amount: threshold_money }}</span></li>{%- endif -%}
       {%- if returns_days != blank -%}<li>{% render 'icon', name: 'returns', class: 'icon--small' %}<span>{{ 'products.returns_window' | t: days: returns_days }}</span></li>{%- endif -%}
@@ -267,7 +279,14 @@
 {
   "name": "Product information",
   "settings": [
-    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Shop Pay, Apple Pay and Google Pay buttons", "default": true }
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Shop Pay, Apple Pay and Google Pay buttons", "default": true },
+    { "type": "header", "content": "Multi-buy discounts" },
+    { "type": "paragraph", "content": "Turn this on only after the matching automatic discounts exist in Discounts. Shopify applies the discount at checkout." },
+    { "type": "checkbox", "id": "show_multibuy", "label": "Show multi-buy discounts", "default": false },
+    { "type": "text", "id": "multibuy_heading", "label": "Heading", "default": "Buy more, save more" },
+    { "type": "text", "id": "multibuy_tier_1", "label": "Tier 1", "default": "2 to 3 items: 10% off" },
+    { "type": "text", "id": "multibuy_tier_2", "label": "Tier 2", "default": "4 to 9 items: 15% off" },
+    { "type": "text", "id": "multibuy_tier_3", "label": "Tier 3", "default": "10 or more of the same item: 20% off" }
   ],
   "blocks": [{ "type": "@app" }]
 }
