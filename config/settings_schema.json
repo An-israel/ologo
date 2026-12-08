@@ -411,32 +411,5 @@
         "default": true
       }
     ]
-  },
-  {
-    "name": "Multi-buy discounts",
-    "settings": [
-      {
-        "type": "paragraph",
-        "content": "Turn this on only after the matching automatic discounts exist in Discounts. The theme shows the message; Shopify applies the discount at checkout."
-      },
-      {
-        "type": "checkbox",
-        "id": "show_multibuy",
-        "label": "Show multi-buy discounts on product pages",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "multibuy_heading",
-        "label": "Heading",
-        "default": "Buy more, save more"
-      },
-      {
-        "type": "textarea",
-        "id": "multibuy_tiers",
-        "label": "Tiers, one per line",
-        "default": "2 to 3 items: 10% off\n4 to 9 items: 15% off\n10 or more of the same item: 20% off"
-      }
-    ]
   }
 ]
