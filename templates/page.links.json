@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "links": {
+      "type": "links-list",
+      "blocks": {
+        "b1": {
+          "type": "link",
+          "settings": {
+            "label": "Shop new in",
+            "note": "The latest arrivals",
+            "link": "shopify://collections/all"
+          }
+        },
+        "b2": {
+          "type": "link",
+          "settings": {
+            "label": "Women's fashion",
+            "note": "",
+            "link": "shopify://collections/womens-fashion"
+          }
+        },
+        "b3": {
+          "type": "link",
+          "settings": {
+            "label": "Men's fashion",
+            "note": "",
+            "link": "shopify://collections/personal-care"
+          }
+        },
+        "b4": {
+          "type": "link",
+          "settings": {
+            "label": "Kids' clothing",
+            "note": "",
+            "link": "shopify://collections/health-care"
+          }
+        },
+        "b5": {
+          "type": "link",
+          "settings": {
+            "label": "Beauty and wellness",
+            "note": "",
+            "link": "shopify://collections/beauty-example-products"
+          }
+        },
+        "b6": {
+          "type": "link",
+          "settings": {
+            "label": "Christmas gifts",
+            "note": "Gift ideas from £10",
+            "link": "shopify://collections/christmas-accessories"
+          }
+        },
+        "b7": {
+          "type": "link",
+          "settings": {
+            "label": "Delivery and returns",
+            "note": "Free UK delivery over £50",
+            "link": "shopify://pages/delivery"
+          }
+        },
+        "b8": {
+          "type": "link",
+          "settings": {
+            "label": "Contact us",
+            "note": "",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "settings": {
+        "heading": "Quick links"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "links"
+  ]
+}
