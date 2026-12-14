@@ -111,6 +111,13 @@
       {%- else -%}
 <p>Gift ideas for everyone on your list, from stocking fillers to cosy knitwear.</p>
     {%- endcase -%}
+  {%- when 'links' -%}
+    {%- case part -%}
+      {%- when 'title' -%}Shop Ornis
+      {%- when 'description' -%}Quick links to shop Ornis: women, men, kids, beauty and Christmas gifts, with free UK delivery over £50.
+      {%- else -%}
+<p>Clothing, beauty and gifts for the whole family, delivered across the UK. Free delivery on orders over £50.</p>
+    {%- endcase -%}
   {%- when 'accessibility' -%}
     {%- case part -%}
       {%- when 'title' -%}Accessibility statement

@@ -14,7 +14,7 @@ import csv, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = Path(sys.argv[1])
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 MEMBERS = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 FREE_OVER = 50
 RETURNS_DAYS = 14

@@ -160,6 +160,7 @@ export const PAGES: PagePlan[] = [
   { handle: 'faq', title: 'Frequently asked questions', templateSuffix: 'faq', file: 'content/pages/faq.html', seoDescription: 'Answers to common questions about Ornis delivery, returns, sizing, payment and orders.' },
   { handle: 'track-order', title: 'Track my order', templateSuffix: 'track-order', file: 'content/pages/track-order.html', seoDescription: 'Track your Ornis order with the link in your shipping email, or sign in with your email address to see your orders.' },
   { handle: 'gift-guide', title: 'Christmas gift guide', templateSuffix: 'gift-guide', file: 'content/pages/gift-guide.html', seoDescription: 'The Ornis Christmas gift guide: presents under £15 and £25, and gifts for her, him and the kids, delivered across the UK.' },
+  { handle: 'links', title: 'Shop Ornis', templateSuffix: 'links', file: 'content/pages/links.html', seoDescription: 'Quick links to shop Ornis: women, men, kids, beauty and Christmas gifts, with free UK delivery over £50.' },
   { handle: 'accessibility', title: 'Accessibility statement', file: 'content/pages/accessibility.html', seoDescription: 'How Ornis makes its online shop accessible, the standard we aim for, and how to tell us about any problem you find.' },
   { handle: 'cookie-policy', title: 'Cookie policy', file: 'content/pages/cookie-policy.html', seoDescription: 'Which cookies the Ornis website uses, why, and how to accept, reject or change your choice at any time.' },
 ];

@@ -1,0 +1,103 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ornis Marketing Plan</title><style>
+:root{--ink:#111827;--muted:#4B5563;--line:#E5E7EB;--brand:#047857;--deep:#064E3B;--bg:#FFFFFF;--soft:#F0FDF4;--warn:#B91C1C;--amber:#C2410C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#F3F4F6;--muted:#9CA3AF;--line:#374151;--brand:#34D399;--deep:#A7F3D0;--bg:#0B1210;--soft:#10201A;--warn:#F87171;--amber:#FDBA74}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}h1{font-size:2rem;margin:0 0 4px;color:var(--deep)}h2{margin-top:40px;color:var(--deep)}
+.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}.card b{display:block;font-size:1.6rem}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:900px;font-size:.875rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--soft);position:sticky;top:0}
+.v{font-weight:600;white-space:nowrap}.v0{color:var(--warn)}.v1{color:var(--amber)}.v2,.v3{color:var(--brand)}
+td.num{white-space:nowrap}a{color:var(--brand)}li{margin:4px 0}
+.done{display:inline-block;background:var(--soft);color:var(--brand);border:1px solid var(--brand);border-radius:999px;padding:0 8px;font-size:.8rem;font-weight:600}.warn{border-left:4px solid var(--warn);padding:8px 12px;background:var(--soft)}code{font-size:.85em}table{min-width:700px}</style></head><body><main>
+<h1>Ornis: getting found and getting sales</h1>
+<p class="muted">Answers to every point on your list, in the order to do them. Things already done in the website are marked <span class="done">Done</span>.</p>
+
+<h2>1. Google: verification and sitemap</h2>
+<ul>
+<li><strong>You do not need to redo them.</strong> Verification belongs to the domain ornis.shop, not the theme, and the sitemap (<a href="https://ornis.shop/sitemap.xml">ornis.shop/sitemap.xml</a>) is made by Shopify and updates itself.</li>
+<li>Open <a href="https://search.google.com/search-console">Search Console</a>. If ornis.shop shows as verified, nothing to do. If it says "verification failed", it was probably a code in the old theme: click the HTML tag option, copy only the code inside <code>content="..."</code>, then in Shopify go to Online Store, Themes, Customise, Theme settings, <strong>Google</strong>, and paste it. <span class="done">Done</span> the box is already in the theme.</li>
+<li>In Search Console, Sitemaps: if <code>sitemap.xml</code> is listed with status "Success", leave it. If not, type <code>sitemap.xml</code> and press Submit.</li>
+</ul>
+
+<h2>2. Google Merchant Center: "products not linked"</h2>
+<p>Three things caused this. Two are fixed in the website:</p>
+<ul>
+<li><span class="done">Done</span> <strong>Product pages were showing "Page not found" for a while.</strong> Google checks every product page; when they failed, it marked products as not available. They work now and Google re-checks within a few days.</li>
+<li><span class="done">Done</span> <strong>Fake "was" prices.</strong> The new price import file clears them, so Google no longer sees a sale price that the page does not show.</li>
+<li><strong>Missing brand, barcode flag, category, age group and gender.</strong> Supplier products have no barcodes, and Google limits products that do not say so. I made a fix file for all 2,159 items: <code>docs/google/supplemental-feed.tsv</code>. It also gives each item a clean title and keeps the creams, serums, lip products and supplements off Google until they meet UK cosmetics rules.</li>
+</ul>
+<h3>Add the fix file (5 minutes)</h3>
+<ol>
+<li>Merchant Center, Products, <strong>Data sources</strong> (older screens: Products, Feeds), then <strong>Add supplementary source</strong>.</li>
+<li>Choose <strong>Upload file</strong>, name it <em>Ornis fixes</em>, upload <code>supplemental-feed.tsv</code>.</li>
+<li>Link it to the Shopify (Content API) source and save. Results show within a day.</li>
+<li>Check one product first: Products, All products, open any item. Its ID should start <code>shopify_GB_</code>. If it starts <code>shopify_ZZ_</code> instead, tell me and I will rebuild the file with that prefix.</li>
+</ol>
+
+<h2>3. A shop email address</h2>
+<ul>
+<li><strong>Free:</strong> if ornis.shop was bought through Shopify, go to Settings, Domains, ornis.shop, <strong>Email forwarding</strong>, add <code>hello</code>. Emails to hello@ornis.shop arrive in your personal inbox.</li>
+<li><strong>Proper inbox (send and receive as hello@ornis.shop):</strong> Zoho Mail (free plan, 1 domain) or Google Workspace (about £6 a month). Both give you the DNS records to add in Shopify, Settings, Domains.</li>
+<li>Then set it in Shopify, Settings, Store details, <strong>Store contact email</strong> and <strong>Sender email</strong>. The contact page and order emails use it automatically.</li>
+</ul>
+
+<h2>4. Reviews with Judge.me</h2>
+<ol>
+<li>Install <strong>Judge.me Product Reviews</strong> from the Shopify App Store (free plan is enough).</li>
+<li>Customise, open any product, Add block, Apps, <strong>Judge.me Review Widget</strong>. <span class="done">Done</span> the theme already has the space for it and shows star ratings from real reviews.</li>
+<li>In Judge.me, Settings, Review request: send <strong>10 days after fulfilment</strong> (orders take time to arrive).</li>
+<li>Import past orders (Judge.me, Requests, Send to past customers) to get your first reviews.</li>
+</ol>
+<p class="warn"><strong>UK law:</strong> since April 2025 it is illegal to post fake reviews, to review your own products, or to hide bad ones. Only real customers, all reviews shown.</p>
+
+<h2>5. TikTok</h2>
+<ul>
+<li><strong>Why the application failed:</strong> the red line says the number of accounts registered under this ID is over the limit. The licence is already linked to another TikTok Shop seller account, probably an earlier sign-up. The number is not wrong, so retyping it will not help.</li>
+<li><strong>Fix:</strong> log into the earlier seller account at seller-uk.tiktok.com (try every email and phone number you use), or contact TikTok Shop seller support and ask them to release the ID from the old account. If you have a registered company, apply as a business with the company number instead.</li>
+<li><strong>Only the Lemon8 link shows:</strong> switch the profile to a <strong>Business account</strong> (Settings, Account, Switch to Business account). Business accounts can add a website link.</li>
+<li><span class="done">Done</span> <strong>One link for all your bios:</strong> <a href="https://ornis.shop/?view=links">ornis.shop/?view=links</a> is a page made for TikTok and Instagram, with big buttons for each collection, gifts, delivery and contact.</li>
+</ul>
+
+<h2>6. Email marketing (Shopify Email, free up to 10,000 emails a month)</h2>
+<p>Set these up once in Marketing, Automations. They run on their own.</p>
+<div class="table"><table><thead><tr><th>Email</th><th>When</th><th>Subject line</th><th>Message</th></tr></thead><tbody>
+<tr><td>Welcome</td><td>Someone joins the newsletter</td><td>Welcome to Ornis</td><td>Thanks for joining. We pick clothing, beauty and gifts for the whole family, delivered across the UK, with free delivery over £50. Here is what is new this week. [Shop new in]</td></tr>
+<tr><td>Basket reminder</td><td>Checkout left, 4 hours later</td><td>You left something in your bag</td><td>Your bag is saved. If you had a question about size or delivery, reply to this email and we will help. [Back to my bag]</td></tr>
+<tr><td>Thank you</td><td>First order, 1 day later</td><td>Thank you for your order</td><td>Your order is being prepared. You will get a tracking link when it ships. Need help with sizing or returns? Just reply.</td></tr>
+<tr><td>Come back</td><td>No order for 60 days</td><td>New in at Ornis</td><td>A few new pieces we think you will like. [Shop new in]</td></tr>
+</tbody></table></div>
+<p>Monthly newsletter: one email, 4 to 6 products, one clear button. Do not invent deadlines ("ends tonight") unless the offer really ends.</p>
+
+<h2>7. Backlinks (other websites linking to Ornis)</h2>
+<p>Quality beats quantity. Never buy links: Google ignores or punishes them. Start with these free listings, using the same shop name, website and email everywhere:</p>
+<ul>
+<li><strong>Bing Webmaster Tools</strong>: import from Google Search Console in one click.</li>
+<li><strong>UK directories:</strong> Yell.com, FreeIndex, Hotfrog UK, Cylex UK, Scoot.</li>
+<li><strong>Social profiles:</strong> Pinterest business account (also a free traffic source for clothing and gifts), Instagram, Facebook, TikTok, Lemon8. Put the website link on each.</li>
+<li><strong>Gift guides:</strong> email UK parenting and gift bloggers in October and November with the gift guide page and an offer of a sample.</li>
+<li><strong>Your own content:</strong> the gift guide and size guide pages are the kind of pages others link to. Share them.</li>
+</ul>
+
+<h2>8. Running ads that pay</h2>
+<p><strong>Before spending:</strong> new prices imported, Merchant Center showing products as "Approved", Judge.me installed, and the Google & YouTube and Facebook & Instagram apps connected in Shopify (they track sales automatically).</p>
+<ol>
+<li><strong>Google Shopping first (people already searching).</strong> In the Google & YouTube app, create a <strong>Performance Max</strong> campaign, UK only, £10 a day. Use a listing group with only products that are now in the Amazon to eBay range (see the new prices list). Run it 14 days before judging.</li>
+<li><strong>Meta (Facebook and Instagram) second: retargeting.</strong> £5 a day, audience: people who visited the website in the last 30 days. Use a carousel of best sellers. Then try a broad UK women 25 to 55 audience at £5 a day with the Christmas and knitwear pieces.</li>
+<li><strong>TikTok later,</strong> once the shop is verified. Short videos of the actual products (unboxing, try-on) work better than polished adverts.</li>
+<li><strong>Measure one number:</strong> return on ad spend (sales divided by ad cost). Below 2, pause and change the products or pictures. Above 3, raise the budget by 20% a week.</li>
+<li><strong>Ad copy that is honest and works:</strong> "Cosy knitwear for the whole family. Free UK delivery over £50." "Christmas gifts from £10, delivered across the UK." Never claim stock is running out, fake discounts, or delivery times you cannot meet.</li>
+</ol>
+
+<h2>Order to do it in</h2>
+<ol>
+<li>Import the new prices (price import file).</li>
+<li>Add the Merchant Center fix file.</li>
+<li>Check Search Console and the sitemap.</li>
+<li>Shop email and Judge.me.</li>
+<li>TikTok: business account, bio link, contact seller support.</li>
+<li>Email automations.</li>
+<li>Directories and Pinterest.</li>
+<li>Ads, once Merchant Center shows products approved.</li>
+</ol>
+</main></body></html>
