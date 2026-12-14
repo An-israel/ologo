@@ -14,3 +14,4 @@ work/
 *.lock-run
 .DS_Store
 tools/preview/.cache/
+__pycache__/
