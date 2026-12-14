@@ -224,6 +224,21 @@
     ]
   },
   {
+    "name": "Google",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Only needed if Google Search Console or Merchant Center asks you to verify the shop with an HTML tag."
+      },
+      {
+        "type": "text",
+        "id": "google_site_verification",
+        "label": "Google verification code",
+        "info": "Paste only the code inside content=\"...\" from the tag Google gives you."
+      }
+    ]
+  },
+  {
     "name": "Delivery and returns",
     "settings": [
       {
