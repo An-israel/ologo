@@ -3,8 +3,7 @@ New prices from the market check, following the owner's rule:
   * above market  -> bring the price down to the top of the Amazon UK / eBay UK band
   * in range      -> keep it if it already sits between Amazon UK and eBay UK, otherwise move it to the top of that band
   * below the band -> keep it (we never raise a price here)
-  * no cut is bigger than 40% in one go, to protect the margin; those rows are marked so the owner can go lower
-    once she has checked the supplier cost
+  * cuts over 50% are marked so the owner can check the supplier cost
 The band is built from the middle of each site's price range in tools/seo/market_prices.json.
 Shein is shown in the report but not used for the target, as the owner asked for Amazon and eBay.
 
@@ -25,7 +24,7 @@ from build_product_seo import short_name, COLLECTION_NAMES  # noqa: E402
 from build_price_report import group_for, market, checked, css  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-MAX_CUT = 0.40  # never cut more than 40% in one go: dropship prices are often only about 2x the supplier cost
+BIG_CUT = 0.50  # cuts bigger than this are listed so the owner can check the supplier cost
 
 
 def mid(r):
@@ -56,7 +55,7 @@ def main():
         for h in hs:
             members.setdefault(h, []).append(c)
 
-    rows, imp = [], []
+    rows, imp, api = [], [], []
     for p in products:
         name = short_name(p)
         g = group_for(name, p['product_type'])
@@ -70,8 +69,6 @@ def main():
             lo, hi = b
             if low > hi:
                 new_low, action = charm(hi), 'Lowered to the top of the Amazon to eBay range'
-                if new_low < low * (1 - MAX_CUT):
-                    new_low, action = math.ceil(low * (1 - MAX_CUT) - 0.99) + 0.99, f'Lowered 40% (market top is £{hi:.2f}; go lower only if the supplier cost allows)'
             elif low >= lo:
                 new_low, action = low, 'Already between Amazon and eBay, kept'
             else:
@@ -79,10 +76,11 @@ def main():
         ratio = new_low / low
         new_prices = [round(math.ceil(v * ratio - 0.99 - 1e-9) + 0.99, 2) if ratio < 1 else v for v in prices]
         drop = 1 - ratio
-        capped = action.startswith('Lowered 40%')
+        capped = drop > BIG_CUT
         rows.append(dict(name=name, handle=p['handle'], collection=', '.join(COLLECTION_NAMES.get(c, c) for c in members.get(p['handle'], [])) or 'Not in a collection',
                          group=m.get('label', ''), band=b, low=low, high=high, new_low=min(new_prices), new_high=max(new_prices),
                          action=action, drop=drop, check=capped))
+        api.append({'product_id': p['id'], 'handle': p['handle'], 'variants': [{'id': v['id'], 'old': v['price'], 'price': f'{np:.2f}', 'compare_at': v.get('compare_at_price')} for v, np in zip(p['variants'], new_prices)]})
         opts = [o['name'] for o in p['options']] or ['Title']
         for i, (v, np) in enumerate(zip(p['variants'], new_prices)):
             r = {'Handle': p['handle'], 'Title': p['title'] if i == 0 else ''}
@@ -93,6 +91,7 @@ def main():
             imp.append(r)
 
     out = ROOT / 'docs/pricing'
+    (out / 'new-prices.json').write_text(json.dumps(api, indent=1) + '\n')
     with open(out / 'shopify-price-import.csv', 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(imp[0]))
         w.writeheader()
@@ -102,7 +101,7 @@ def main():
     money = lambda a, b: f'£{a:.2f}' if abs(a - b) < 0.005 else f'£{a:.2f} to £{b:.2f}'
     with open(out / 'new-prices.csv', 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['Product', 'Collection', 'Old price', 'New price', 'Change', 'Amazon to eBay range', 'What changed', 'Still above market (capped at 40%)', 'Handle'])
+        w.writerow(['Product', 'Collection', 'Old price', 'New price', 'Change', 'Amazon to eBay range', 'What changed', 'Cut over 50%: check supplier cost', 'Handle'])
         for r in rows:
             w.writerow([r['name'], r['collection'], money(r['low'], r['high']), money(r['new_low'], r['new_high']), f"-{r['drop']:.0%}" if r['drop'] else 'none',
                         money(*r['band']) if r['band'] else '', r['action'], 'yes' if r['check'] else '', r['handle']])
@@ -115,10 +114,10 @@ def main():
          '<div class="cards">'
          f'<div class="card"><b>{len(changed)}</b>prices lowered</div>'
          f'<div class="card"><b>{len(rows) - len(changed)}</b>kept as they are</div>'
-         f'<div class="card"><b>{len(flagged)}</b>cut by 40% and still above market</div>'
+         f'<div class="card"><b>{len(flagged)}</b>cut by more than half: check the supplier cost</div>'
          f'<div class="card"><b>{sum(len(p["variants"]) for p in products)}</b>"was" prices removed</div></div>',
          '<h2>Before you import</h2><ul>',
-         '<li><strong>No price drops by more than 40% in one go.</strong> Some items (socks, brooches, makeup kits) sell for a few pounds elsewhere, and going that low could mean selling at a loss once the supplier cost and delivery are paid. Those rows are marked in red with the market price. Check the supplier cost and lower them further only if it still leaves a profit.</li>',
+         '<li><strong>Every product above market now sits at the top of the Amazon to eBay range.</strong> Some items (socks, brooches, makeup kits) sell for a few pounds elsewhere, so their cuts are big and are marked in red. Check the supplier cost on those first: at that price some may sell at a loss.</li>',
          '<li><strong>Check the cost on every lowered item.</strong> Open it in the supplier app (DSers, AutoDS or similar) and make sure the new price covers product cost, delivery and payment fees. If one does not, delete that product\'s rows from the import file and its price stays as it is.</li>',
          '<li><strong>The "was" prices go.</strong> The supplier app had set a "compare-at" price of about double on every item. They were never charged, so the shop already hides them; clearing them stops Google Shopping showing a fake sale.</li>',
          '<li><strong>Turn off automatic price updates in the supplier app</strong> before importing, or it may put the old prices back.</li>',

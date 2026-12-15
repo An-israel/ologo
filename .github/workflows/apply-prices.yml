@@ -1,0 +1,27 @@
+name: Apply new prices to Shopify
+
+# Runs tools/shopify/apply_prices.py with docs/pricing/new-prices.json.
+# Needs the repository secret SHOPIFY_ADMIN_TOKEN (Admin API token with write_products).
+# Start it from GitHub > Actions > "Apply new prices to Shopify" > Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only show what would change'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply prices
+        env:
+          SHOPIFY_STORE: e0xu1u-19.myshopify.com
+          SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
+        run: python3 -I tools/shopify/apply_prices.py ${{ inputs.dry_run && '--dry-run' || '' }}
