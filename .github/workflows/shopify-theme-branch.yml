@@ -7,6 +7,9 @@ name: Publish theme branch for Shopify
 #
 # Settings saved in the Shopify theme editor are committed by Shopify to config/settings_data.json on the
 # shopify-theme branch. That file is kept as it is on every update, so editor changes are never overwritten.
+# The same goes for template and section-group JSON files the editor saved (for example an app block such as
+# the Judge.me review widget added to the product page): the editor's version is kept and a warning is printed.
+# To deploy a code change to one of those files, merge the editor's version into theme/ first.
 
 on:
   push:
@@ -46,10 +49,23 @@ jobs:
           # Keep theme editor settings that Shopify committed to the branch.
           if [ -f "$OUT/config/settings_data.json" ]; then cp "$OUT/config/settings_data.json" "$RUNNER_TEMP/settings_data.json"; fi
 
+          # Keep templates and section groups last saved by the theme editor (any author other than this bot).
+          KEEP="$RUNNER_TEMP/editor-files"
+          mkdir -p "$KEEP"
+          for f in $(git -C "$OUT" ls-files 'templates/*.json' 'templates/customers/*.json' 'sections/*.json' 2>/dev/null || true); do
+            author=$(git -C "$OUT" log -1 --format=%an -- "$f" 2>/dev/null || true)
+            if [ -n "$author" ] && [ "$author" != "ornis-theme-bot" ]; then
+              mkdir -p "$KEEP/$(dirname "$f")"
+              cp "$OUT/$f" "$KEEP/$f"
+              echo "::warning file=theme/$f::Kept the theme editor's version of $f (last saved by $author)."
+            fi
+          done
+
           find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a theme/. "$OUT/"
 
           if [ -f "$RUNNER_TEMP/settings_data.json" ]; then cp "$RUNNER_TEMP/settings_data.json" "$OUT/config/settings_data.json"; fi
+          cp -a "$KEEP/." "$OUT/"
 
           cd "$OUT"
           git add -A
