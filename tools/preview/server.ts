@@ -445,7 +445,7 @@ async function renderPage(url: URL, pc: PageContext, data: Data, sectionOnly?: s
       privacy_policy: { url: '/policies/privacy-policy', title: 'Privacy policy' }, shipping_policy: { url: '/policies/shipping-policy', title: 'Shipping policy' }, refund_policy: { url: '/policies/refund-policy', title: 'Refund policy' }, password_message: '',
       metafields: { judgeme: {} },
       metaobjects: {
-        shop_info: { main: { processing_days: { value: 3 }, delivery_min_days: { value: 3 }, delivery_max_days: { value: 7 }, free_delivery_threshold: { value: 50 }, returns_window_days: { value: 14 }, response_time: { value: null } } },
+        shop_info: { main: { processing_days: { value: 3 }, delivery_min_days: { value: 3 }, delivery_max_days: { value: 7 }, free_delivery_threshold: { value: 30 }, returns_window_days: { value: 14 }, response_time: { value: null } } },
         size_chart: { values: Object.values(SIZE_CHARTS).map((c) => ({ name: { value: c.name }, unit_note: { value: c.unit_note }, rows: { value: c.rows }, how_to_measure: { value: JSON.stringify({ type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', value: c.how }] }] }) } })) },
         faq_item: { values: FAQ.map((f) => ({ question: { value: f.question }, answer: { value: JSON.stringify({ type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', value: f.answer }] }] }) }, topic: { value: f.topic } })) },
       },
@@ -486,7 +486,7 @@ function route(url: URL, data: Data): PageContext {
   if (parts.length === 0 && url.searchParams.get('view') && fs.existsSync(path.join(ROOT, 'templates', `index.${url.searchParams.get('view')}.json`))) {
     return { template: 'index', suffix: url.searchParams.get('view')!, pageType: 'index', scope: {}, title: 'Ornis' };
   }
-  if (parts.length === 0) return { template: 'index', pageType: 'index', scope: {}, title: 'Ornis | Affordable fashion and gifts, delivered across the UK', description: 'Affordable fashion for women, men and kids, plus beauty and gifts. Free UK delivery on orders over £50 and 14-day returns.' };
+  if (parts.length === 0) return { template: 'index', pageType: 'index', scope: {}, title: 'Ornis | Affordable fashion and gifts, delivered across the UK', description: 'Affordable fashion for women, men and kids, plus beauty and gifts. Free UK delivery on orders over £30 and 14-day returns.' };
   if (parts[0] === 'collections' && parts[1]) {
     const col = data.collections[parts[1]];
     if (col) {

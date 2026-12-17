@@ -119,7 +119,7 @@ def main():
                 advice = f'Slightly above the £{top:.2f} top of the range. A price just under £{top:.2f} would compete, if the margin allows.'
             elif price >= bottom:
                 verdict = 'In range'
-                advice = 'Competitive. Keep the price and make the free delivery over £50 clear.'
+                advice = 'Competitive. Keep the price and make the free delivery over £30 clear.'
             else:
                 verdict = 'Below market'
                 advice = 'Cheaper than similar listings. Check the margin covers the product cost, delivery and returns.'
@@ -147,7 +147,7 @@ def main():
          '<h2>What this tells us</h2><ul>',
          '<li><strong>Most clothing is priced above Amazon and Shein for similar items.</strong> Our prices include the supplier price plus a margin, and customers can see cheaper look-alikes in seconds. Where we are "well above market", either lower the price, or give a reason to pay more: better photos, real size charts, faster delivery and easy returns.</li>',
          '<li><strong>Christmas accessories and beauty tools show the biggest gaps.</strong> Hats, socks, brooches and brush sets sell for £3 to £15 elsewhere. Bundles (for example 3 hats or socks for a set price) are a better way to compete than cutting single prices.</li>',
-         '<li><strong>Free delivery over £50 is our strongest lever.</strong> Most marketplace prices above add delivery or need a membership. Show "Free UK delivery over £50" on product pages and in the bag, and use the multi-buy discounts in the discounts plan.</li>',
+         '<li><strong>Free delivery over £30 is our strongest lever.</strong> Most marketplace prices above add delivery or need a membership. Show "Free UK delivery over £30" on product pages and in the bag, and use the multi-buy discounts in the discounts plan.</li>',
          '<li><strong>Compare like with like before changing a price.</strong> Each row links to the market group it was compared with. Open the links, check material and quality, then decide.</li></ul>',
          '<h2>Every product</h2><div class="table"><table><thead><tr><th>Product</th><th>Collection</th><th>Ornis</th><th>Compared with</th>' + ''.join(f'<th>{l}</th>' for _, l in SITES) + '<th>Verdict</th><th>Advice</th></tr></thead><tbody>']
     for r in rows:
