@@ -249,7 +249,7 @@
         "type": "number",
         "id": "free_delivery_threshold",
         "label": "Free UK delivery over (£)",
-        "default": 50
+        "default": 30
       },
       {
         "type": "number",

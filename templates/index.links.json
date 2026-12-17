@@ -59,7 +59,7 @@
           "type": "link",
           "settings": {
             "label": "Delivery and returns",
-            "note": "Free UK delivery over £50",
+            "note": "Free UK delivery over £30",
             "link": "shopify://pages/delivery"
           }
         },
