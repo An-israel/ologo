@@ -353,7 +353,7 @@
         "type": "text",
         "id": "newsletter_offer",
         "label": "Newsletter offer",
-        "default": "10% off your first order"
+        "info": "For example: 10% off your first order. Only fill this in once the discount code exists and the welcome email sends it, so every subscriber gets what is promised."
       },
       {
         "type": "checkbox",
