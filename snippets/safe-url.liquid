@@ -16,7 +16,11 @@
     if handle != 'all' and handle != blank and collections[handle].url == blank
       case handle
         when 'gifts', 'christmas', 'gifts-under-15', 'gifts-under-25'
-          assign out = '/collections/christmas-accessories'
+          if collections['christmas-accessories'].products_count > 0
+            assign out = '/collections/christmas-accessories'
+          else
+            assign out = '/collections/all'
+          endif
         when 'women', 'gifts-for-her'
           assign out = '/collections/womens-fashion'
         when 'men', 'gifts-for-him'
