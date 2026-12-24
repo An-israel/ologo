@@ -47,14 +47,6 @@
             "link": "shopify://collections/beauty-example-products"
           }
         },
-        "b6": {
-          "type": "link",
-          "settings": {
-            "label": "Christmas gifts",
-            "note": "Gift ideas from £10",
-            "link": "shopify://collections/christmas-accessories"
-          }
-        },
         "b7": {
           "type": "link",
           "settings": {
@@ -78,7 +70,6 @@
         "b3",
         "b4",
         "b5",
-        "b6",
         "b7",
         "b8"
       ],

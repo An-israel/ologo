@@ -34,21 +34,13 @@
             "collection": "beauty-example-products",
             "title": "Beauty"
           }
-        },
-        "gifts": {
-          "type": "tile",
-          "settings": {
-            "collection": "christmas-accessories",
-            "title": "Gifts"
-          }
         }
       },
       "block_order": [
         "women",
         "men",
         "kids",
-        "beauty",
-        "gifts"
+        "beauty"
       ],
       "settings": {
         "heading": "Shop the collections"

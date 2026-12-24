@@ -3,18 +3,18 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "eyebrow": "The Christmas shop",
-        "heading": "Christmas gifts",
-        "heading_highlight": "from £10",
+        "eyebrow": "New season",
+        "heading": "Cosy winter style",
+        "heading_highlight": "for the whole family",
         "button_style": "primary",
-        "text": "Accessories, cosy clothing and stocking fillers, delivered across the UK.",
-        "button_label": "Shop Christmas",
-        "button_link": "shopify://collections/christmas-accessories",
+        "text": "Knitwear, loungewear and everyday pieces for women, men and kids, delivered across the UK.",
+        "button_label": "Shop women",
+        "button_link": "shopify://collections/womens-fashion",
         "background": "mint",
-        "button2_label": "Women's fashion",
-        "button2_link": "shopify://collections/womens-fashion",
+        "button2_label": "Shop kids",
+        "button2_link": "shopify://collections/health-care",
         "note": "Free UK delivery on orders over £30",
-        "collection": "christmas-accessories"
+        "collection": "womens-fashion"
       }
     },
     "categories": {
@@ -47,21 +47,13 @@
             "collection": "beauty-example-products",
             "title": "Beauty"
           }
-        },
-        "gifts": {
-          "type": "tile",
-          "settings": {
-            "collection": "christmas-accessories",
-            "title": "Gifts"
-          }
         }
       },
       "block_order": [
         "women",
         "men",
         "kids",
-        "beauty",
-        "gifts"
+        "beauty"
       ],
       "settings": {
         "heading": "Shop by category"
@@ -118,8 +110,8 @@
         "xmas": {
           "type": "link",
           "settings": {
-            "collection": "christmas-accessories",
-            "label": "Christmas accessories"
+            "collection": "beauty-example-products",
+            "label": "Beauty"
           }
         }
       },
@@ -130,18 +122,18 @@
         "xmas"
       ],
       "settings": {
-        "heading": "Find a gift"
+        "heading": "Shop for"
       }
     },
     "picked": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Christmas picks",
-        "collection": "christmas-accessories",
+        "heading": "Kids' clothing",
+        "collection": "health-care",
         "limit": 8,
         "quick_add": true,
         "background": "none",
-        "intro": "Gifts and accessories for the season"
+        "intro": "Warm sets, joggers and jackets for children"
       }
     },
     "reviews": {
@@ -182,9 +174,9 @@
         "xmas": {
           "type": "card",
           "settings": {
-            "collection": "christmas-accessories",
-            "title": "Christmas accessories",
-            "text": "Gifts and stocking fillers",
+            "collection": "beauty-example-products",
+            "title": "Beauty",
+            "text": "Hair care and beauty tools",
             "label": "",
             "background": "mint"
           }
