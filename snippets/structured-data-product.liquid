@@ -43,7 +43,8 @@
             "applicableCountry": "GB",
             "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
             "merchantReturnDays": {{ returns_days | json }},
-            "returnMethod": "https://schema.org/ReturnByMail"
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/{% if settings.return_fees == 'free' %}FreeReturn{% else %}ReturnFeesCustomerResponsibility{% endif %}"
           }
         }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
