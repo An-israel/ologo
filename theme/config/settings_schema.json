@@ -310,6 +310,17 @@
         "id": "return_postage_note",
         "label": "Who pays return postage",
         "info": "For example: You pay return postage unless the item is faulty. Leave empty to hide."
+      },
+      {
+        "type": "select",
+        "id": "return_fees",
+        "label": "Who pays return postage (for Google)",
+        "options": [
+          { "value": "customer", "label": "The customer" },
+          { "value": "free", "label": "We do (free returns)" }
+        ],
+        "default": "customer",
+        "info": "Must match your refund policy."
       }
     ]
   },
