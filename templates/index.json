@@ -1,20 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero",
       "settings": {
+        "collection": "womens-fashion",
         "eyebrow": "New season",
         "heading": "Cosy winter style",
         "heading_highlight": "for the whole family",
-        "button_style": "primary",
         "text": "Knitwear, loungewear and everyday pieces for women, men and kids, delivered across the UK.",
         "button_label": "Shop women",
         "button_link": "shopify://collections/womens-fashion",
-        "background": "mint",
+        "button_style": "primary",
         "button2_label": "Shop kids",
         "button2_link": "shopify://collections/health-care",
         "note": "Free UK delivery on orders over £30",
-        "collection": "womens-fashion"
+        "background": "mint"
+      }
+    },
+    "promos": {
+      "type": "promo-cards",
+      "blocks": {
+        "women": {
+          "type": "card",
+          "settings": {
+            "collection": "womens-fashion",
+            "title": "Women's fashion",
+            "text": "Dresses, knitwear and more",
+            "label": "New",
+            "background": "peach"
+          }
+        },
+        "xmas": {
+          "type": "card",
+          "settings": {
+            "collection": "beauty-example-products",
+            "title": "Beauty",
+            "text": "Hair care and beauty tools",
+            "label": "",
+            "background": "mint"
+          }
+        },
+        "men": {
+          "type": "card",
+          "settings": {
+            "collection": "personal-care",
+            "title": "Men's fashion",
+            "text": "Everyday essentials",
+            "label": "",
+            "background": "lilac"
+          }
+        }
+      },
+      "block_order": [
+        "women",
+        "xmas",
+        "men"
+      ],
+      "settings": {
+        "heading": "",
+        "cta": "Shop now"
       }
     },
     "categories": {
@@ -56,31 +109,32 @@
         "beauty"
       ],
       "settings": {
-        "heading": "Shop by category"
+        "heading": "Shop by category",
+        "view_all_link": "shopify://collections"
       }
     },
     "new-in": {
       "type": "featured-collection",
       "settings": {
         "heading": "Women's fashion",
+        "intro": "Our latest styles for women",
         "collection": "womens-fashion",
         "limit": 8,
         "quick_add": true,
-        "background": "none",
-        "intro": "Our latest styles for women"
+        "background": "none"
       }
     },
     "editorial": {
       "type": "editorial",
       "settings": {
+        "collection": "personal-care",
+        "eyebrow": "Edit",
         "heading": "Menswear for winter",
         "text": "<p>Easy everyday pieces for cold mornings and weekends, delivered across the UK.</p>",
         "button_label": "Shop men's fashion",
         "button_link": "shopify://collections/personal-care",
         "reverse": false,
-        "background": "lilac",
-        "eyebrow": "Edit",
-        "collection": "personal-care"
+        "background": "lilac"
       }
     },
     "gift-finder": {
@@ -129,11 +183,11 @@
       "type": "featured-collection",
       "settings": {
         "heading": "Kids' clothing",
+        "intro": "Warm sets, joggers and jackets for children",
         "collection": "health-care",
         "limit": 8,
         "quick_add": true,
-        "background": "none",
-        "intro": "Warm sets, joggers and jackets for children"
+        "background": "none"
       }
     },
     "reviews": {
@@ -156,50 +210,6 @@
       "settings": {
         "heading": "Join the Ornis list",
         "text": "New arrivals and offers, no more than once a week."
-      }
-    },
-    "promos": {
-      "type": "promo-cards",
-      "blocks": {
-        "women": {
-          "type": "card",
-          "settings": {
-            "collection": "womens-fashion",
-            "title": "Women's fashion",
-            "text": "Dresses, knitwear and more",
-            "label": "New",
-            "background": "peach"
-          }
-        },
-        "xmas": {
-          "type": "card",
-          "settings": {
-            "collection": "beauty-example-products",
-            "title": "Beauty",
-            "text": "Hair care and beauty tools",
-            "label": "",
-            "background": "mint"
-          }
-        },
-        "men": {
-          "type": "card",
-          "settings": {
-            "collection": "personal-care",
-            "title": "Men's fashion",
-            "text": "Everyday essentials",
-            "label": "",
-            "background": "lilac"
-          }
-        }
-      },
-      "block_order": [
-        "women",
-        "xmas",
-        "men"
-      ],
-      "settings": {
-        "heading": "",
-        "cta": "Shop now"
       }
     }
   },
